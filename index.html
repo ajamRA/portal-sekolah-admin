@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f766e" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+    <title>Portal Sekolah SKMKJ</title>
+    <style>
+      :root {
+        --bg-a: #f7f4ee;
+        --bg-b: #ece5d9;
+        --card: rgba(255, 251, 245, 0.82);
+        --line: rgba(102, 106, 128, 0.16);
+        --text: #202534;
+        --muted: #647084;
+        --accent: #0f766e;
+        --accent-soft: rgba(15, 118, 110, 0.12);
+        --navy-soft: rgba(45, 76, 122, 0.12);
+        --gold-soft: rgba(183, 138, 61, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Manrope", "Segoe UI", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at 12% 12%, rgba(21, 94, 117, 0.14), transparent 28%),
+          radial-gradient(circle at 88% 20%, rgba(180, 138, 57, 0.14), transparent 24%),
+          radial-gradient(circle at 80% 84%, rgba(59, 130, 246, 0.1), transparent 24%),
+          linear-gradient(145deg, var(--bg-a), var(--bg-b));
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+
+      .portal {
+        width: min(1120px, 100%);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        border-radius: 28px;
+        background: var(--card);
+        box-shadow:
+          0 30px 80px rgba(28, 33, 48, 0.14),
+          inset 0 1px 0 rgba(255, 255, 255, 0.78);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        padding: clamp(24px, 4vw, 42px);
+      }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.75);
+        border-radius: 24px;
+        padding: clamp(20px, 3vw, 28px);
+        margin-bottom: 20px;
+        background:
+          radial-gradient(circle at top right, rgba(15, 118, 110, 0.14), transparent 28%),
+          radial-gradient(circle at bottom left, rgba(183, 138, 61, 0.12), transparent 22%),
+          linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(248, 244, 237, 0.72));
+        box-shadow:
+          0 20px 50px rgba(35, 40, 58, 0.08),
+          inset 0 1px 0 rgba(255, 255, 255, 0.78);
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: auto -20px -44px auto;
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(15, 118, 110, 0.1), transparent 70%);
+        pointer-events: none;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+
+      .brand-actions {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+      }
+
+      .admin-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        color: var(--text);
+        border: 1px solid rgba(124, 132, 156, 0.2);
+        border-radius: 999px;
+        padding: 10px 14px;
+        background: rgba(255, 255, 255, 0.68);
+        box-shadow: 0 10px 24px rgba(26, 31, 44, 0.08);
+        font-size: 0.84rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        cursor: pointer;
+        transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      }
+
+      .admin-btn:hover {
+        transform: translateY(-1px);
+        border-color: rgba(15, 118, 110, 0.28);
+        box-shadow: 0 14px 28px rgba(26, 31, 44, 0.12);
+      }
+
+      .admin-btn svg {
+        width: 14px;
+        height: 14px;
+      }
+
+      .logo {
+        width: 64px;
+        height: 64px;
+        border-radius: 18px;
+        object-fit: contain;
+        background: rgba(255, 255, 255, 0.95);
+        border: 1px solid rgba(148, 163, 184, 0.25);
+        box-shadow: 0 16px 34px rgba(16, 24, 40, 0.18);
+        padding: 6px;
+      }
+
+      .brand-copy {
+        min-width: 0;
+      }
+
+      .kicker {
+        margin: 0;
+        color: var(--accent);
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        font-size: 0.75rem;
+        font-weight: 800;
+      }
+
+      h1 {
+        margin: 0 0 6px;
+        font-size: clamp(2rem, 4vw, 3.2rem);
+        line-height: 1.02;
+        letter-spacing: -0.04em;
+      }
+
+      p {
+        margin: 0 0 24px;
+        color: var(--muted);
+      }
+
+      .hero-intro {
+        max-width: 760px;
+      }
+
+      .hero-copy {
+        margin: 0;
+        font-size: 1rem;
+        line-height: 1.7;
+      }
+
+      .hero-meta {
+        margin-top: 18px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .hero-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(111, 119, 143, 0.18);
+        background: rgba(255, 255, 255, 0.7);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+        color: #435066;
+        font-size: 0.82rem;
+        font-weight: 700;
+      }
+
+      .hero-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #14b8a6, #2563eb);
+        box-shadow: 0 0 0 5px rgba(20, 184, 166, 0.12);
+      }
+
+      .links {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 22px;
+      }
+
+      .ann-layout {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: minmax(0, 1fr) 280px;
+        align-items: start;
+      }
+
+      .link-btn {
+        position: relative;
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        min-height: 124px;
+        border: 1px solid rgba(111, 119, 143, 0.16);
+        border-radius: 24px;
+        color: var(--text);
+        text-decoration: none;
+        padding: 20px 20px;
+        font-size: 1.02rem;
+        font-weight: 600;
+        background:
+          linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(242, 238, 231, 0.72)),
+          rgba(255, 255, 255, 0.66);
+        box-shadow:
+          0 18px 34px rgba(25, 32, 48, 0.08),
+          inset 0 1px 0 rgba(255, 255, 255, 0.78);
+        transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      }
+
+      .link-btn::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background:
+          radial-gradient(circle at top right, rgba(15, 118, 110, 0.12), transparent 26%),
+          linear-gradient(180deg, rgba(255, 255, 255, 0.2), transparent 34%);
+        opacity: 0.75;
+        pointer-events: none;
+      }
+
+      .link-btn::after {
+        content: "↗";
+        position: absolute;
+        top: 18px;
+        right: 18px;
+        width: 30px;
+        height: 30px;
+        display: grid;
+        place-items: center;
+        border-radius: 999px;
+        color: #4b5565;
+        background: rgba(255, 255, 255, 0.72);
+        border: 1px solid rgba(111, 119, 143, 0.14);
+        font-size: 0.92rem;
+        font-weight: 800;
+      }
+
+      .link-btn:hover {
+        transform: translateY(-4px);
+        border-color: rgba(15, 118, 110, 0.28);
+        box-shadow:
+          0 26px 42px rgba(25, 32, 48, 0.12),
+          inset 0 1px 0 rgba(255, 255, 255, 0.82);
+        background:
+          linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(236, 242, 240, 0.84)),
+          rgba(255, 255, 255, 0.88);
+      }
+
+      .link-btn.disabled {
+        cursor: not-allowed;
+        opacity: 0.66;
+      }
+
+      .link-btn.disabled:hover {
+        transform: none;
+        border-color: rgba(111, 119, 143, 0.16);
+        box-shadow:
+          0 18px 34px rgba(25, 32, 48, 0.08),
+          inset 0 1px 0 rgba(255, 255, 255, 0.78);
+        background:
+          linear-gradient(145deg, rgba(246, 243, 238, 0.94), rgba(232, 229, 223, 0.78)),
+          rgba(255, 255, 255, 0.66);
+      }
+
+      .link-btn.disabled::after {
+        content: "Locked";
+        width: auto;
+        min-width: 58px;
+        padding: 0 10px;
+        color: #7b4f00;
+        background: rgba(255, 246, 221, 0.92);
+        border-color: rgba(183, 138, 61, 0.2);
+        font-size: 0.72rem;
+      }
+
+      .link-icon {
+        position: relative;
+        z-index: 1;
+        width: 54px;
+        height: 54px;
+        border-radius: 18px;
+        flex: 0 0 54px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(228, 237, 242, 0.72));
+        border: 1px solid rgba(118, 115, 126, 0.12);
+        box-shadow: 0 12px 24px rgba(15, 23, 42, 0.1);
+        color: #314154;
+      }
+
+      .link-icon svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      .link-copy {
+        min-width: 0;
+        position: relative;
+        z-index: 1;
+      }
+
+      .link-label {
+        display: block;
+        font-size: 1.08rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+
+      .link-note {
+        display: block;
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 0.9rem;
+        font-weight: 500;
+        line-height: 1.55;
+      }
+
+      .link-lock-note {
+        display: none;
+        margin-top: 10px;
+        color: #8a5a00;
+        font-size: 0.78rem;
+        font-weight: 700;
+      }
+
+      .link-btn.disabled .link-lock-note {
+        display: block;
+      }
+
+      .ann-panel {
+        border: 1px solid rgba(111, 119, 143, 0.14);
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.62);
+        box-shadow:
+          0 18px 34px rgba(25, 32, 48, 0.08),
+          inset 0 1px 0 rgba(255, 255, 255, 0.78);
+        padding: 18px;
+      }
+
+      .ann-title {
+        margin: 0 0 8px;
+        font-size: 1.1rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+
+      .ann-list {
+        display: grid;
+        gap: 10px;
+        max-height: 520px;
+        overflow: auto;
+        padding-right: 4px;
+      }
+
+      .ann-item {
+        border: 1px solid rgba(118, 115, 126, 0.14);
+        border-radius: 18px;
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(248, 245, 240, 0.68));
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78);
+        padding: 14px 15px;
+      }
+
+      .ann-head {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        align-items: center;
+        margin-bottom: 6px;
+      }
+
+      .ann-chip {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid rgba(118, 115, 126, 0.18);
+        border-radius: 999px;
+        padding: 4px 10px;
+        font-size: 0.73rem;
+        font-weight: 700;
+        background: rgba(255, 255, 255, 0.76);
+      }
+
+      .ann-item-title {
+        margin: 0;
+        font-size: 0.96rem;
+        font-weight: 700;
+      }
+
+      .ann-body {
+        margin: 0;
+        white-space: pre-line;
+        color: #3a4253;
+        font-size: 0.9rem;
+        line-height: 1.45;
+      }
+
+      .ann-body.collapsed {
+        max-height: 4.2em;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .ann-actions {
+        margin-top: 8px;
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .ann-action-btn {
+        border: 1px solid rgba(118, 115, 126, 0.3);
+        border-radius: 999px;
+        padding: 6px 12px;
+        background: rgba(255, 255, 255, 0.76);
+        color: var(--text);
+        font-size: 0.78rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .ann-action-btn.pin-active {
+        border-color: rgba(14, 165, 183, 0.65);
+        background: linear-gradient(130deg, rgba(20, 184, 166, 0.2), rgba(59, 130, 246, 0.14));
+      }
+
+      .pin-panel {
+        border: 1px solid rgba(111, 119, 143, 0.14);
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.62);
+        box-shadow:
+          0 18px 34px rgba(25, 32, 48, 0.08),
+          inset 0 1px 0 rgba(255, 255, 255, 0.78);
+        padding: 18px;
+        position: sticky;
+        top: 18px;
+      }
+
+      .pin-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .pin-item {
+        border: 1px solid rgba(118, 115, 126, 0.18);
+        border-radius: 18px;
+        background:
+          radial-gradient(circle at top right, rgba(15, 118, 110, 0.12), transparent 32%),
+          linear-gradient(145deg, rgba(246, 253, 252, 0.95), rgba(235, 243, 249, 0.8));
+        padding: 14px 14px;
+      }
+
+      .pin-item-title {
+        margin: 0 0 6px;
+        font-size: 0.88rem;
+        font-weight: 800;
+      }
+
+      .pin-meta {
+        margin: 0 0 6px;
+        color: var(--muted);
+        font-size: 0.76rem;
+      }
+
+      .pin-item-body {
+        margin: 0;
+        white-space: pre-line;
+        color: #3a4253;
+        font-size: 0.82rem;
+        line-height: 1.4;
+        max-height: 6.6em;
+        overflow: hidden;
+      }
+
+      .ann-empty {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 640px) {
+        body {
+          padding: 12px;
+        }
+
+        .portal {
+          border-radius: 24px;
+          padding: 18px 16px;
+        }
+
+        .hero {
+          padding: 18px 16px;
+          border-radius: 20px;
+        }
+
+        .logo {
+          width: 52px;
+          height: 52px;
+          border-radius: 14px;
+        }
+
+        .kicker {
+          font-size: 0.72rem;
+        }
+
+        .admin-btn {
+          padding: 7px 10px;
+          font-size: 0.78rem;
+        }
+
+        h1 {
+          font-size: 1.5rem;
+        }
+
+        p {
+          margin-bottom: 16px;
+          font-size: 0.94rem;
+        }
+
+        .link-btn {
+          padding: 14px 14px;
+          font-size: 0.98rem;
+          border-radius: 18px;
+          min-height: 112px;
+        }
+
+        .links {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-meta {
+          gap: 8px;
+        }
+
+        .hero-pill {
+          font-size: 0.76rem;
+          padding: 8px 12px;
+        }
+
+        .link-note {
+          font-size: 0.83rem;
+        }
+
+        .ann-layout {
+          grid-template-columns: 1fr;
+        }
+
+        .ann-list {
+          max-height: 360px;
+        }
+
+        .pin-panel {
+          position: static;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="portal">
+      <section class="hero">
+        <div class="brand">
+          <img class="logo" src="./logo-sekolah.png" alt="Logo Sekolah" />
+          <div class="brand-copy">
+            <p class="kicker">Portal Rasmi</p>
+            <h1>SK Mohd Khir Johari</h1>
+          </div>
+          <div class="brand-actions">
+            <a id="admin-link" class="admin-btn" href="./admin.html" aria-label="Buka halaman admin">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M7 11V8a5 5 0 1 1 10 0v3" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="2" />
+              </svg>
+              Admin
+            </a>
+          </div>
+        </div>
+        <div class="hero-intro">
+          <p class="hero-copy">Pusat akses pantas untuk modul utama sekolah, pengumuman semasa, dan rujukan harian staf dalam satu paparan yang lebih kemas.</p>
+          <div class="hero-meta">
+            <span class="hero-pill"><span class="hero-dot"></span>Modul tersusun</span>
+            <span class="hero-pill"><span class="hero-dot"></span>Pengumuman shared</span>
+            <span class="hero-pill"><span class="hero-dot"></span>Akses pantas staf</span>
+          </div>
+        </div>
+      </section>
+      <section class="links">
+        <a class="link-btn" href="./carian-murid.html" data-link-key="senaraiNama">
+          <span class="link-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H15.5A3.5 3.5 0 0 1 19 19.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+              <circle cx="12" cy="9" r="3.5" stroke="currentColor" stroke-width="1.9" />
+            </svg>
+          </span>
+          <span class="link-copy">
+            <span class="link-label">Senarai Nama</span>
+            <span class="link-note">Cari nama, kelas, rumah sukan dan kokurikulum</span>
+            <span class="link-lock-note">Pautan ini dikunci oleh admin buat sementara waktu.</span>
+          </span>
+        </a>
+        <a class="link-btn" href="https://kehadirankjo.netlify.app/landing-dummy" target="_blank" rel="noopener noreferrer" data-link-key="kehadiranMurid">
+          <span class="link-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M7 3.5V6.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+              <path d="M17 3.5V6.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+              <rect x="4" y="5.5" width="16" height="14" rx="3" stroke="currentColor" stroke-width="1.9" />
+              <path d="M4 9.5H20" stroke="currentColor" stroke-width="1.9" />
+              <path d="M9 13L11 15L15 11" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="link-copy">
+            <span class="link-label">Kehadiran Murid</span>
+            <span class="link-note">Buka modul kehadiran dan semakan berkaitan</span>
+            <span class="link-lock-note">Pautan ini dikunci oleh admin buat sementara waktu.</span>
+          </span>
+        </a>
+        <a class="link-btn" href="https://pibgkjo.netlify.app/" target="_blank" rel="noopener noreferrer" data-link-key="pibg">
+          <span class="link-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M5 8.5H19" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+              <path d="M7 5.5H17" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+              <rect x="4" y="8.5" width="16" height="10" rx="2.5" stroke="currentColor" stroke-width="1.9" />
+              <path d="M9 13.5H11.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="link-copy">
+            <span class="link-label">PIBG</span>
+            <span class="link-note">Semakan dan urusan bayaran keluarga</span>
+            <span class="link-lock-note">Pautan ini dikunci oleh admin buat sementara waktu.</span>
+          </span>
+        </a>
+        <a class="link-btn" href="https://kjogerak.netlify.app/" target="_blank" rel="noopener noreferrer" data-link-key="kjoGerak">
+          <span class="link-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 6V12L15.5 14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.9" />
+            </svg>
+          </span>
+          <span class="link-copy">
+            <span class="link-label">KJO Gerak</span>
+            <span class="link-note">Buka modul KJO Gerak</span>
+            <span class="link-lock-note">Pautan ini dikunci oleh admin buat sementara waktu.</span>
+          </span>
+        </a>
+        <a class="link-btn" href="https://kjobertugas.netlify.app/" target="_blank" rel="noopener noreferrer" data-link-key="laporanBertugas">
+          <span class="link-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M8 4.5H16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+              <rect x="6" y="3.5" width="12" height="17" rx="2.5" stroke="currentColor" stroke-width="1.9" />
+              <path d="M9 9H15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+              <path d="M9 13H15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+              <path d="M9 17H13" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="link-copy">
+            <span class="link-label">Laporan Bertugas</span>
+            <span class="link-note">Buka modul laporan bertugas</span>
+            <span class="link-lock-note">Pautan ini dikunci oleh admin buat sementara waktu.</span>
+          </span>
+        </a>
+        <a class="link-btn" href="https://analisispbdskmkj.my.canva.site/sistem-analisis-pbd-sk-mohd-khir-johari" target="_blank" rel="noopener noreferrer" data-link-key="linkPbd">
+          <span class="link-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M7 5H17" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+              <path d="M7 10H17" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+              <path d="M7 15H13" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+              <rect x="4.5" y="3.5" width="15" height="17" rx="2.5" stroke="currentColor" stroke-width="1.9" />
+            </svg>
+          </span>
+          <span class="link-copy">
+            <span class="link-label">PBD OFFLINE</span>
+            <span class="link-note">Isi Markah PBD offline</span>
+            <span class="link-lock-note">Pautan ini dikunci oleh admin buat sementara waktu.</span>
+          </span>
+        </a>
+        <a class="link-btn" href="https://school-exam-analysis-qm81.bolt.host/" target="_blank" rel="noopener noreferrer" data-link-key="analisisPeperiksaan">
+          <span class="link-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M6.5 6.5H17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+              <path d="M6.5 11.5H17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+              <path d="M6.5 16.5H12.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+              <path d="M18 17L20 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+              <path d="M18 13V17H14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+              <rect x="4.5" y="3.5" width="15" height="17" rx="2.5" stroke="currentColor" stroke-width="1.9" />
+            </svg>
+          </span>
+          <span class="link-copy">
+            <span class="link-label">SISTEM MARKAH PEPERIKSAAN</span>
+            <span class="link-note">Buka sistem markah peperiksaan sekolah</span>
+            <span class="link-lock-note">Pautan ini dikunci oleh admin buat sementara waktu.</span>
+          </span>
+        </a>
+      </section>
+      <section class="ann-layout">
+        <section class="ann-panel">
+          <h2 class="ann-title">Pengumuman Terkini</h2>
+          <div id="announcement-list" class="ann-list"></div>
+        </section>
+        <aside class="pin-panel">
+          <h2 class="ann-title">Pinned Notes</h2>
+          <div id="pinned-list" class="pin-list"></div>
+        </aside>
+      </section>
+    </main>
+    <script src="./firebase-config.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script>
+      const ANNOUNCEMENT_STORAGE_KEY = "skmkj_announcements_v1";
+      const FIREBASE_COLLECTION = "pibg_public_records";
+      const FIREBASE_DOC_ID = "school-record";
+      const DEFAULT_PORTAL_LINK_LOCKS = {
+        senaraiNama: false,
+        kehadiranMurid: false,
+        pibg: false,
+        kjoGerak: false,
+        laporanBertugas: false,
+        linkPbd: false,
+        analisisPeperiksaan: false,
+      };
+      const FIRESTORE_CONNECTION_SETTINGS = {
+        experimentalAutoDetectLongPolling: true,
+        useFetchStreams: false,
+      };
+      const expandedIds = new Set();
+      let firebaseDbCache = null;
+
+      function loadAnnouncements() {
+        try {
+          const raw = localStorage.getItem(ANNOUNCEMENT_STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+          return parsed;
+        } catch (error) {
+          return [];
+        }
+      }
+
+      function saveAnnouncements(items) {
+        localStorage.setItem(ANNOUNCEMENT_STORAGE_KEY, JSON.stringify((items || []).slice(0, 20)));
+      }
+
+      function getFirebaseDb() {
+        if (firebaseDbCache) return firebaseDbCache;
+        const config = window.APP_CONFIG?.firebase || {};
+        const ready = Boolean(config.apiKey && config.authDomain && config.projectId && config.appId);
+        if (!ready || !window.firebase?.firestore) return null;
+        const app = window.firebase.apps.length ? window.firebase.app() : window.firebase.initializeApp(config);
+        const db = app.firestore();
+        try {
+          db.settings(FIRESTORE_CONNECTION_SETTINGS);
+        } catch (error) {
+          console.warn("Firestore settings fallback:", error);
+        }
+        firebaseDbCache = db;
+        return firebaseDbCache;
+      }
+
+      async function loadSharedAnnouncements() {
+        const db = getFirebaseDb();
+        if (!db) return loadAnnouncements();
+        const snap = await db.collection(FIREBASE_COLLECTION).doc(FIREBASE_DOC_ID).get();
+        const items = Array.isArray(snap.data()?.announcements) ? snap.data().announcements : [];
+        saveAnnouncements(items);
+        return items;
+      }
+
+      async function loadSharedPortalLinkLocks() {
+        const db = getFirebaseDb();
+        if (!db) return { ...DEFAULT_PORTAL_LINK_LOCKS };
+        const snap = await db.collection(FIREBASE_COLLECTION).doc(FIREBASE_DOC_ID).get();
+        return {
+          ...DEFAULT_PORTAL_LINK_LOCKS,
+          ...(snap.data()?.portalLinkLocks || {}),
+        };
+      }
+
+      function applyPortalLinkLocks(locks = {}) {
+        document.querySelectorAll(".link-btn[data-link-key]").forEach((link) => {
+          const key = link.dataset.linkKey || "";
+          const locked = Boolean(locks[key]);
+          if (!link.dataset.originalHref) {
+            link.dataset.originalHref = link.getAttribute("href") || "";
+          }
+          link.classList.toggle("disabled", locked);
+          link.setAttribute("aria-disabled", locked ? "true" : "false");
+          if (locked) {
+            link.setAttribute("tabindex", "-1");
+          } else {
+            link.removeAttribute("tabindex");
+          }
+        });
+      }
+
+      function formatDateLabel(value) {
+        if (!value) return "Tarikh belum diisi";
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) return value;
+        return date.toLocaleDateString("ms-MY", { day: "2-digit", month: "2-digit", year: "numeric" });
+      }
+
+      function escapeHtml(value) {
+        return (value ?? "")
+          .toString()
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function renderAnnouncements() {
+        const container = document.getElementById("announcement-list");
+        const pinnedContainer = document.getElementById("pinned-list");
+        if (!container || !pinnedContainer) return;
+
+        const items = loadAnnouncements();
+        if (!items.length) {
+          container.innerHTML = '<p class="ann-empty">Belum ada pengumuman diterbitkan.</p>';
+          pinnedContainer.innerHTML = '<p class="ann-empty">Belum ada pinned note.</p>';
+          return;
+        }
+
+        container.innerHTML = items
+          .map(
+            (item) => `
+              <article class="ann-item">
+                <div class="ann-head">
+                  <span class="ann-chip">${escapeHtml(item.segment || "Umum")}</span>
+                  <span class="ann-chip">${escapeHtml(formatDateLabel(item.date || item.createdAt))}</span>
+                </div>
+                <p class="ann-item-title">${escapeHtml(item.title || "Pengumuman")}</p>
+                <p class="ann-body ${expandedIds.has(String(item.id)) ? "" : "collapsed"}">${escapeHtml(item.content || "")}</p>
+                <div class="ann-actions">
+                  <button class="ann-action-btn" data-action="expand" data-id="${escapeHtml(item.id)}">
+                    ${expandedIds.has(String(item.id)) ? "Tutup" : "Baca lagi"}
+                  </button>
+                </div>
+              </article>
+            `
+          )
+          .join("");
+
+        const pinnedItems = items.filter((item) => String(item.priority || "").trim().toLowerCase() === "penting").slice(0, 4);
+        if (!pinnedItems.length) {
+          pinnedContainer.innerHTML = '<p class="ann-empty">Pengumuman tahap penting akan muncul di sini automatik.</p>';
+          return;
+        }
+
+        pinnedContainer.innerHTML = pinnedItems
+          .map(
+            (item) => `
+              <article class="pin-item">
+                <p class="pin-item-title">${escapeHtml(item.title || "Pengumuman")}</p>
+                <p class="pin-meta">${escapeHtml(item.segment || "Umum")} | ${escapeHtml(formatDateLabel(item.date || item.createdAt))}</p>
+                <p class="pin-item-body">${escapeHtml(item.content || "")}</p>
+              </article>
+            `
+          )
+          .join("");
+      }
+
+      document.getElementById("announcement-list")?.addEventListener("click", (event) => {
+        const target = event.target;
+        if (!(target instanceof HTMLElement)) return;
+        const action = target.dataset.action;
+        const id = target.dataset.id;
+        if (!action || !id) return;
+
+        if (action === "expand") {
+          if (expandedIds.has(id)) {
+            expandedIds.delete(id);
+          } else {
+            expandedIds.add(id);
+          }
+          renderAnnouncements();
+          return;
+        }
+      });
+
+      document.querySelector(".links")?.addEventListener("click", (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const link = target.closest(".link-btn[data-link-key]");
+        if (!(link instanceof HTMLAnchorElement)) return;
+        if (!link.classList.contains("disabled")) return;
+        event.preventDefault();
+      });
+
+      async function initPortalAnnouncements() {
+        renderAnnouncements();
+        applyPortalLinkLocks(DEFAULT_PORTAL_LINK_LOCKS);
+        try {
+          const [_, locks] = await Promise.all([loadSharedAnnouncements(), loadSharedPortalLinkLocks()]);
+          applyPortalLinkLocks(locks);
+          renderAnnouncements();
+        } catch (error) {
+          console.warn("Gagal baca pengumuman shared, guna cache local dulu.", error);
+        }
+      }
+
+      initPortalAnnouncements();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1178 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f766e" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+    <title>Admin Portal — SKMKJ</title>
+    <style>
+      :root {
+        --bg-a: #f7f4ee;
+        --bg-b: #ece5d9;
+        --card: rgba(255, 251, 245, 0.82);
+        --card-solid: #fffbf5;
+        --line: rgba(102, 106, 128, 0.16);
+        --text: #202534;
+        --muted: #647084;
+        --accent: #0f766e;
+        --accent-light: rgba(15, 118, 110, 0.12);
+        --accent-mid: rgba(15, 118, 110, 0.22);
+        --danger: #dc2626;
+        --danger-light: rgba(220, 38, 38, 0.1);
+        --success: #16a34a;
+        --success-light: rgba(22, 163, 74, 0.1);
+        --warning: #ca8a04;
+        --warning-light: rgba(202, 138, 4, 0.1);
+        --radius-sm: 12px;
+        --radius-md: 18px;
+        --radius-lg: 24px;
+        --radius-pill: 999px;
+        --shadow-sm: 0 4px 12px rgba(28, 33, 48, 0.06);
+        --shadow-md: 0 12px 32px rgba(28, 33, 48, 0.1);
+        --shadow-lg: 0 24px 56px rgba(28, 33, 48, 0.14);
+      }
+
+      * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Manrope", "Segoe UI", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at 12% 12%, rgba(21, 94, 117, 0.12), transparent 28%),
+          radial-gradient(circle at 88% 20%, rgba(180, 138, 57, 0.1), transparent 24%),
+          radial-gradient(circle at 80% 84%, rgba(59, 130, 246, 0.08), transparent 24%),
+          linear-gradient(145deg, var(--bg-a), var(--bg-b));
+        padding: 24px;
+      }
+
+      .wrap { max-width: 1080px; margin: 0 auto; }
+
+      /* Gate */
+      .gate-wrap {
+        min-height: calc(100vh - 48px);
+        display: grid;
+        place-items: center;
+      }
+      .gate-card {
+        width: min(420px, 100%);
+        border: 1px solid rgba(255,255,255,0.7);
+        border-radius: var(--radius-lg);
+        background: var(--card);
+        box-shadow: var(--shadow-lg);
+        backdrop-filter: blur(14px);
+        padding: 32px 28px;
+        text-align: center;
+      }
+      .gate-icon { color: var(--accent); margin-bottom: 16px; }
+      .gate-title { margin: 0 0 6px; font-size: 1.5rem; font-weight: 800; }
+      .gate-subtitle { margin: 0 0 20px; color: var(--muted); font-size: 0.92rem; }
+      .gate-form { display: grid; gap: 14px; text-align: left; }
+      .gate-error { min-height: 1.2rem; color: var(--danger); font-size: 0.85rem; margin: 0; }
+      .gate-back { display: inline-block; margin-top: 16px; color: var(--muted); font-size: 0.85rem; text-decoration: none; font-weight: 600; }
+      .gate-back:hover { color: var(--accent); }
+
+      /* Header */
+      .admin-header {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 16px; margin-bottom: 20px; flex-wrap: wrap;
+      }
+      .header-left { display: flex; align-items: center; gap: 14px; }
+      .back-btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 40px; height: 40px; border-radius: var(--radius-sm);
+        border: 1px solid var(--line); background: rgba(255,255,255,0.7);
+        color: var(--text); text-decoration: none; transition: all 0.15s;
+      }
+      .back-btn:hover { border-color: var(--accent); background: var(--accent-light); }
+      .header-title { margin: 0; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.03em; }
+      .header-sub { margin: 2px 0 0; color: var(--muted); font-size: 0.85rem; }
+      .header-right { display: flex; align-items: center; gap: 10px; }
+      .header-badge {
+        display: inline-flex; align-items: center; gap: 8px;
+        padding: 8px 14px; border-radius: var(--radius-pill);
+        border: 1px solid rgba(22,163,74,0.2); background: var(--success-light);
+        font-size: 0.78rem; font-weight: 700; color: #166534;
+      }
+      .badge-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); animation: pulse 2s infinite; }
+      @keyframes pulse { 0%,100%{ opacity:1; } 50%{ opacity:0.4; } }
+
+      /* Tabs */
+      .tabbar {
+        display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 20px;
+        padding: 6px; border-radius: var(--radius-md);
+        background: rgba(255,255,255,0.5); border: 1px solid var(--line);
+      }
+      .tab-btn {
+        display: inline-flex; align-items: center; gap: 8px;
+        border: 1px solid transparent; border-radius: var(--radius-sm);
+        padding: 10px 16px; font: inherit; font-size: 0.85rem; font-weight: 700;
+        background: transparent; color: var(--muted); cursor: pointer; transition: all 0.15s;
+      }
+      .tab-btn:hover { color: var(--text); background: rgba(255,255,255,0.6); }
+      .tab-btn.active {
+        border-color: rgba(15,118,110,0.2); background: white;
+        color: var(--accent); box-shadow: var(--shadow-sm);
+      }
+      .tab-panel { display: none; }
+      .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+      @keyframes fadeIn { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:translateY(0); } }
+
+      /* Panels */
+      .panel {
+        border: 1px solid rgba(255,255,255,0.7);
+        border-radius: var(--radius-lg);
+        background: var(--card);
+        box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255,255,255,0.78);
+        backdrop-filter: blur(10px);
+        padding: 22px;
+      }
+      .panel-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+      .panel-title { margin: 0; font-size: 1.1rem; font-weight: 800; letter-spacing: -0.02em; }
+      .panel-badge {
+        display: inline-flex; padding: 5px 10px; border-radius: var(--radius-pill);
+        font-size: 0.72rem; font-weight: 700; letter-spacing: 0.02em;
+        border: 1px solid var(--line); background: rgba(255,255,255,0.7); color: var(--muted);
+      }
+      .badge-warning { border-color: rgba(202,138,4,0.3); background: var(--warning-light); color: #854d0e; }
+      .badge-success { border-color: rgba(22,163,74,0.3); background: var(--success-light); color: #166534; }
+
+      .note { margin: 0 0 16px; color: var(--muted); font-size: 0.88rem; line-height: 1.5; }
+      .status-text { margin: 10px 0 0; color: var(--muted); font-size: 0.85rem; }
+
+      /* Grid */
+      .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+
+      /* Forms */
+      .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+      .field { display: grid; gap: 6px; }
+      .field.full { grid-column: 1 / -1; }
+      label { font-size: 0.82rem; color: var(--muted); font-weight: 700; }
+      input, select, textarea {
+        width: 100%; border: 1px solid rgba(102,106,128,0.2);
+        border-radius: var(--radius-sm); padding: 11px 14px;
+        background: rgba(255,255,255,0.88); color: var(--text);
+        font: inherit; font-size: 0.92rem; transition: border-color 0.15s, box-shadow 0.15s;
+      }
+      input:focus, select:focus, textarea:focus {
+        outline: none; border-color: var(--accent);
+        box-shadow: 0 0 0 3px var(--accent-light);
+      }
+      textarea { min-height: 140px; resize: vertical; }
+      .actions { margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; }
+      .actions.full { grid-column: 1 / -1; }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex; align-items: center; gap: 8px;
+        border: 1px solid transparent; border-radius: var(--radius-sm);
+        padding: 11px 18px; font: inherit; font-size: 0.88rem; font-weight: 700;
+        cursor: pointer; transition: all 0.15s; text-decoration: none;
+      }
+      .btn-primary { background: var(--accent); color: white; border-color: var(--accent); }
+      .btn-primary:hover { background: #0d6b64; box-shadow: 0 4px 12px rgba(15,118,110,0.3); }
+      .btn-secondary { background: rgba(255,255,255,0.8); color: var(--text); border-color: var(--line); }
+      .btn-secondary:hover { background: white; border-color: rgba(102,106,128,0.3); }
+      .btn-accent { background: linear-gradient(135deg, var(--accent), #0d9488); color: white; }
+      .btn-accent:hover { box-shadow: 0 4px 16px rgba(15,118,110,0.35); }
+      .btn-danger { background: var(--danger-light); color: var(--danger); border-color: rgba(220,38,38,0.25); }
+      .btn-danger:hover { background: rgba(220,38,38,0.15); }
+      .btn-sm { padding: 7px 12px; font-size: 0.8rem; }
+      .btn.full { width: 100%; justify-content: center; }
+      .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+      .btn-group { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+
+      /* Stats */
+      .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin-bottom: 16px; }
+      .stat-card {
+        border: 1px solid var(--line); border-radius: var(--radius-md);
+        background: linear-gradient(145deg, rgba(255,255,255,0.9), rgba(248,245,240,0.7));
+        padding: 16px; text-align: center;
+      }
+      .stat-card strong { display: block; font-size: 1.6rem; letter-spacing: -0.03em; margin-bottom: 2px; }
+      .stat-card span { color: var(--muted); font-size: 0.78rem; font-weight: 600; }
+      .stat-icon { width: 36px; height: 36px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 8px; }
+      .stat-icon-primary { background: var(--accent-light); color: var(--accent); }
+      .stat-icon-success { background: var(--success-light); color: var(--success); }
+      .stat-icon-danger { background: var(--danger-light); color: var(--danger); }
+      .stat-icon-warning { background: var(--warning-light); color: var(--warning); }
+
+      /* Activity List */
+      .activity-list { display: grid; gap: 8px; margin-top: 12px; }
+      .activity-item {
+        border: 1px solid var(--line); border-radius: var(--radius-sm);
+        background: rgba(255,255,255,0.7); padding: 12px 14px;
+      }
+      .activity-item strong { display: block; font-size: 0.9rem; margin-bottom: 4px; }
+      .activity-item p { margin: 0; color: var(--muted); font-size: 0.82rem; }
+      .empty-state { margin: 0; color: var(--muted); font-size: 0.88rem; text-align: center; padding: 24px; }
+
+      /* Toggle Switch */
+      .toggle-list { display: grid; gap: 8px; margin-bottom: 14px; }
+      .toggle-item {
+        border: 1px solid var(--line); border-radius: var(--radius-sm);
+        padding: 12px 14px; background: rgba(255,255,255,0.6);
+      }
+      .toggle-label { display: flex; align-items: center; gap: 12px; cursor: pointer; font-size: 0.9rem; font-weight: 600; color: var(--text); }
+      .toggle-input { position: absolute; opacity: 0; width: 0; height: 0; }
+      .toggle-switch {
+        position: relative; width: 44px; height: 24px; flex-shrink: 0;
+        background: rgba(102,106,128,0.2); border-radius: 12px; transition: background 0.2s;
+      }
+      .toggle-switch::after {
+        content: ""; position: absolute; top: 3px; left: 3px;
+        width: 18px; height: 18px; border-radius: 50%;
+        background: white; box-shadow: 0 1px 3px rgba(0,0,0,0.2); transition: transform 0.2s;
+      }
+      .toggle-input:checked + .toggle-switch { background: var(--accent); }
+      .toggle-input:checked + .toggle-switch::after { transform: translateX(20px); }
+
+      /* Preview items */
+      .preview-item {
+        border: 1px solid var(--line); border-radius: var(--radius-sm);
+        padding: 12px 14px; background: rgba(255,255,255,0.7);
+      }
+      .preview-meta { margin: 0 0 4px; color: var(--muted); font-size: 0.78rem; font-weight: 600; }
+      .preview-title { margin: 0 0 4px; font-weight: 800; font-size: 0.92rem; }
+      .preview-content { margin: 0; color: #3a4253; white-space: pre-line; font-size: 0.85rem; line-height: 1.5; }
+
+      /* Toast */
+      .toast {
+        pointer-events: auto; padding: 14px 20px; border-radius: var(--radius-sm);
+        font-size: 0.88rem; font-weight: 600; box-shadow: var(--shadow-md);
+        animation: slideIn 0.3s ease; max-width: 360px;
+      }
+      .toast-success { background: #ecfdf5; border: 1px solid rgba(22,163,74,0.3); color: #166534; }
+      .toast-error { background: #fef2f2; border: 1px solid rgba(220,38,38,0.3); color: #991b1b; }
+      .toast-info { background: #f0f9ff; border: 1px solid rgba(14,165,233,0.3); color: #0c4a6e; }
+      @keyframes slideIn { from { opacity:0; transform:translateX(20px); } to { opacity:1; transform:translateX(0); } }
+
+      /* Responsive */
+      @media (max-width: 820px) {
+        body { padding: 12px; }
+        .grid-2 { grid-template-columns: 1fr; }
+        .form-grid { grid-template-columns: 1fr; }
+        .stats-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+        .tabbar { overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; }
+        .tab-btn { flex: 0 0 auto; white-space: nowrap; padding: 9px 12px; font-size: 0.82rem; }
+        .admin-header { flex-direction: column; align-items: flex-start; }
+        .btn-group { flex-direction: column; }
+        .btn-group .btn { width: 100%; justify-content: center; }
+        input, select, textarea, button { font-size: 16px; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- Toast notification -->
+    <div id="toast-container" style="position:fixed;top:24px;right:24px;z-index:9999;display:grid;gap:10px;pointer-events:none;"></div>
+
+    <!-- Gate -->
+    <div id="admin-gate" class="gate-wrap">
+      <section class="gate-card">
+        <div class="gate-icon">
+          <svg viewBox="0 0 24 24" fill="none" width="48" height="48">
+            <path d="M7 11V8a5 5 0 1 1 10 0v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <rect x="5" y="11" width="14" height="10" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="12" cy="15.5" r="1.5" fill="currentColor"/>
+          </svg>
+        </div>
+        <h1 class="gate-title">Admin Portal</h1>
+        <p class="gate-subtitle">Masukkan password untuk akses ruang pentadbiran.</p>
+        <form id="gate-form" class="gate-form">
+          <div class="field">
+            <label for="gate-password">Password</label>
+            <input id="gate-password" type="password" autocomplete="current-password" placeholder="••••••••" />
+          </div>
+          <button class="btn btn-primary full" type="submit">Buka Admin</button>
+          <p id="gate-error" class="gate-error"></p>
+        </form>
+        <a class="gate-back" href="./index.html">← Kembali ke Portal</a>
+      </section>
+    </div>
+
+    <!-- Main App -->
+    <div id="admin-app" class="wrap" hidden>
+      <!-- Header -->
+      <header class="admin-header">
+        <div class="header-left">
+          <a class="back-btn" href="./index.html" aria-label="Kembali ke portal">
+            <svg viewBox="0 0 24 24" fill="none" width="18" height="18"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div>
+            <h1 class="header-title">Admin Portal</h1>
+            <p class="header-sub">SK Mohd Khir Johari</p>
+          </div>
+        </div>
+        <div class="header-right">
+          <span class="header-badge">
+            <span class="badge-dot"></span>
+            Firebase Connected
+          </span>
+        </div>
+      </header>
+
+      <!-- Tab Navigation -->
+      <nav class="tabbar" aria-label="Tab Admin">
+        <button class="tab-btn active" type="button" data-tab="murid">
+          <svg viewBox="0 0 24 24" fill="none" width="16" height="16"><path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H15.5A3.5 3.5 0 0 1 19 19.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="9" r="3.5" stroke="currentColor" stroke-width="1.8"/></svg>
+          Murid
+        </button>
+        <button class="tab-btn" type="button" data-tab="snapshot">
+          <svg viewBox="0 0 24 24" fill="none" width="16" height="16"><path d="M4 4h16v16H4z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M9 9h6M9 13h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          Snapshot
+        </button>
+        <button class="tab-btn" type="button" data-tab="pengumuman">
+          <svg viewBox="0 0 24 24" fill="none" width="16" height="16"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.73 21a2 2 0 0 1-3.46 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          Pengumuman
+        </button>
+        <button class="tab-btn" type="button" data-tab="dokumen">
+          <svg viewBox="0 0 24 24" fill="none" width="16" height="16"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          Dokumen
+        </button>
+        <button class="tab-btn" type="button" data-tab="tetapan">
+          <svg viewBox="0 0 24 24" fill="none" width="16" height="16"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68 1.65 1.65 0 0 0 10 3.17V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" stroke="currentColor" stroke-width="1.8"/></svg>
+          Tetapan
+        </button>
+      </nav>
+
+      <!-- Tab: Murid -->
+      <section id="tab-murid" class="tab-panel active" data-panel="murid">
+        <div class="grid-2">
+          <section class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Tambah Murid</h2>
+              <span class="panel-badge">Manual</span>
+            </div>
+            <p class="note">Isi maklumat asas murid baru. Data disimpan secara local dahulu sebelum sync.</p>
+            <form class="form-grid">
+              <div class="field full">
+                <label for="add-name">Nama Penuh Murid</label>
+                <input id="add-name" type="text" placeholder="Contoh: ADAM BIN MOHD YAZID" />
+              </div>
+              <div class="field">
+                <label for="add-ic">No. Pengenalan</label>
+                <input id="add-ic" type="text" placeholder="160114010171" />
+              </div>
+              <div class="field">
+                <label for="add-year">Tahun</label>
+                <select id="add-year">
+                  <option value="">Pilih tahun</option>
+                  <option>Prasekolah</option>
+                  <option>Tahun 1</option>
+                  <option>Tahun 2</option>
+                  <option>Tahun 3</option>
+                  <option>Tahun 4</option>
+                  <option>Tahun 5</option>
+                  <option>Tahun 6</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="add-class">Kelas</label>
+                <input id="add-class" type="text" placeholder="AL RAZI / IBN SINA" />
+              </div>
+              <div class="field">
+                <label for="add-house">Rumah Sukan</label>
+                <select id="add-house">
+                  <option value="">Belum Ditetapkan</option>
+                  <option>BIRU</option>
+                  <option>MERAH</option>
+                  <option>KUNING</option>
+                  <option>HIJAU</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="add-ubb">Unit Beruniform</label>
+                <select id="add-ubb">
+                  <option value="">Belum Ditetapkan</option>
+                  <option>PENGAKAP</option>
+                  <option>BSMM</option>
+                  <option>KRS</option>
+                  <option>PUTERI ISLAM</option>
+                  <option>BOMBA Jr</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="add-sp">Sukan / Permainan</label>
+                <select id="add-sp">
+                  <option value="">Belum Ditetapkan</option>
+                  <option>BOLA BALING</option>
+                  <option>BOLA JARING</option>
+                  <option>BOLA SEPAK</option>
+                  <option>SEPAK TAKRAW</option>
+                  <option>HOKI</option>
+                  <option>BOLA TAMPAR</option>
+                  <option>FRISBEE</option>
+                  <option>OLAHRAGA</option>
+                  <option>SILAT OLAHRAGA</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="add-kp">Kelab / Persatuan</label>
+                <select id="add-kp">
+                  <option value="">Belum Ditetapkan</option>
+                  <option>ROBOTIK</option>
+                  <option>SPBT</option>
+                  <option>B. KAUNSELING</option>
+                  <option>STEM</option>
+                  <option>KITAR SEMULA</option>
+                  <option>B. MELAYU</option>
+                  <option>B. INGGERIS</option>
+                  <option>DOKTOR MUDA</option>
+                  <option>P. ISLAM</option>
+                  <option>P. JENAYAH</option>
+                  <option>RUKUN NEGARA</option>
+                </select>
+              </div>
+              <div class="actions full">
+                <button id="add-student-btn" class="btn btn-primary" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" width="16" height="16"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                  Tambah Murid
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Tanda Pindah / Keluar</h2>
+              <span class="panel-badge badge-warning">Perhatian</span>
+            </div>
+            <p class="note">Rekod asal tidak dipadam. Murid ditanda keluar untuk semakan sebelum sync ke Firebase.</p>
+            <form class="form-grid">
+              <div class="field full">
+                <label for="remove-ic">Nama Penuh / No. Pengenalan</label>
+                <input id="remove-ic" type="text" placeholder="ADAM BIN MOHD YAZID atau 160114010171" />
+              </div>
+              <div class="field full">
+                <label for="remove-note">Catatan</label>
+                <input id="remove-note" type="text" placeholder="Contoh: Pindah ke SK Taman Melati" />
+              </div>
+              <div class="actions full">
+                <button id="exit-student-btn" class="btn btn-danger" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" width="16" height="16"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Tanda Keluar
+                </button>
+              </div>
+            </form>
+          </section>
+        </div>
+
+        <!-- Stats Panel -->
+        <section class="panel" style="margin-top:16px;">
+          <div class="panel-header">
+            <h2 class="panel-title">Status Data Murid</h2>
+            <button id="reset-local-btn" class="btn btn-danger btn-sm" type="button">Reset Local</button>
+          </div>
+          <p class="note">Perubahan belum dihantar ke data live. Sync Firebase diperlukan untuk kemas kini sebenar.</p>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon stat-icon-primary">
+                <svg viewBox="0 0 24 24" fill="none" width="20" height="20"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" stroke-width="1.8"/></svg>
+              </div>
+              <strong id="student-total">0</strong>
+              <span>Jumlah Aktif</span>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon stat-icon-success">
+                <svg viewBox="0 0 24 24" fill="none" width="20" height="20"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+              <strong id="student-added">0</strong>
+              <span>Tambah Local</span>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon stat-icon-danger">
+                <svg viewBox="0 0 24 24" fill="none" width="20" height="20"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <strong id="student-exited">0</strong>
+              <span>Keluar/Pindah</span>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon stat-icon-warning">
+                <svg viewBox="0 0 24 24" fill="none" width="20" height="20"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" stroke="currentColor" stroke-width="1.8"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" stroke="currentColor" stroke-width="1.8"/></svg>
+              </div>
+              <strong id="student-changes">0</strong>
+              <span>Perubahan</span>
+            </div>
+          </div>
+          <div id="local-student-list" class="activity-list"></div>
+        </section>
+      </section>
+
+      <!-- Tab: Snapshot -->
+      <section id="tab-snapshot" class="tab-panel" data-panel="snapshot">
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Snapshot PIBG</h2>
+            <span class="panel-badge">Preview Mode</span>
+          </div>
+          <p class="note">Bina salinan data murid semasa untuk semakan PIBG. Preview ini belum menulis ke Firebase live.</p>
+          <div class="stats-grid">
+            <div class="stat-card"><strong id="snapshot-active">0</strong><span>Aktif PIBG</span></div>
+            <div class="stat-card"><strong id="snapshot-exited">0</strong><span>Ditanda Keluar</span></div>
+            <div class="stat-card"><strong id="snapshot-added">0</strong><span>Tambah Local</span></div>
+            <div class="stat-card"><strong id="snapshot-family">0</strong><span>Tiada Family Key</span></div>
+          </div>
+          <div class="btn-group">
+            <button id="build-snapshot-btn" class="btn btn-primary" type="button">Preview Snapshot</button>
+            <button id="preview-diff-btn" class="btn btn-secondary" type="button">Preview Diff</button>
+            <button id="download-snapshot-btn" class="btn btn-secondary" type="button">Download JSON</button>
+            <button id="sync-firebase-btn" class="btn btn-accent" type="button">
+              <svg viewBox="0 0 24 24" fill="none" width="16" height="16"><path d="M21 2v6h-6M3 12a9 9 0 0 1 15-6.7L21 8M3 22v-6h6M21 12a9 9 0 0 1-15 6.7L3 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Sync Firebase
+            </button>
+            <button id="clear-snapshot-btn" class="btn btn-danger btn-sm" type="button">Clear</button>
+          </div>
+          <p id="sync-firebase-status" class="status-text"></p>
+          <div id="diff-summary" class="stats-grid" style="margin-top:12px;"></div>
+          <div id="snapshot-summary" class="activity-list"></div>
+        </section>
+      </section>
+
+      <!-- Tab: Pengumuman -->
+      <section id="tab-pengumuman" class="tab-panel" data-panel="pengumuman">
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Pengumuman Baru</h2>
+            <span class="panel-badge badge-success">Live Sync</span>
+          </div>
+          <p class="note">Tampal mesej dari WhatsApp dan pilih segmen. Paparan akan muncul di Portal Utama secara automatik.</p>
+          <form class="form-grid">
+            <div class="field">
+              <label for="ann-title">Tajuk</label>
+              <input id="ann-title" type="text" placeholder="Perjumpaan Kokurikulum Kali Ke-5" />
+            </div>
+            <div class="field">
+              <label for="ann-date">Tarikh</label>
+              <input id="ann-date" type="date" />
+            </div>
+            <div class="field">
+              <label for="ann-segment">Segmen</label>
+              <select id="ann-segment">
+                <option>Kokurikulum</option>
+                <option>Kurikulum</option>
+                <option>Hal Ehwal Murid</option>
+                <option>Guru Data</option>
+                <option>Unit Peperiksaan</option>
+                <option>SPBT</option>
+                <option>Lain-lain</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ann-priority">Tahap</label>
+              <select id="ann-priority">
+                <option>Penting</option>
+                <option>Biasa</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="ann-content">Isi Pengumuman</label>
+              <textarea id="ann-content" placeholder="Tampal mesej WhatsApp di sini..."></textarea>
+            </div>
+            <div class="actions full">
+              <button id="ann-publish-btn" class="btn btn-primary" type="button">
+                <svg viewBox="0 0 24 24" fill="none" width="16" height="16"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Terbitkan
+              </button>
+            </div>
+          </form>
+          <div id="ann-preview-list" class="activity-list" style="margin-top:16px;"></div>
+        </section>
+      </section>
+
+      <!-- Tab: Dokumen -->
+      <section id="tab-dokumen" class="tab-panel" data-panel="dokumen">
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Dokumen & Pautan</h2>
+            <span class="panel-badge">Rujukan Pantas</span>
+          </div>
+          <p class="note">Simpan rujukan cepat seperti PDF jadual, surat, atau pautan Drive rasmi untuk akses staf.</p>
+          <form class="form-grid">
+            <div class="field">
+              <label for="doc-title">Nama Dokumen</label>
+              <input id="doc-title" type="text" placeholder="Jadual Guru Bertugas Mingguan" />
+            </div>
+            <div class="field">
+              <label for="doc-segment">Segmen</label>
+              <select id="doc-segment">
+                <option>Kurikulum</option>
+                <option>Kokurikulum</option>
+                <option>Hal Ehwal Murid</option>
+                <option>Guru Data</option>
+                <option>Unit Peperiksaan</option>
+                <option>SPBT</option>
+                <option>Lain-lain</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="doc-link">Pautan Dokumen</label>
+              <input id="doc-link" type="url" placeholder="https://drive.google.com/..." />
+            </div>
+            <div class="actions full">
+              <button id="save-doc-btn" class="btn btn-primary" type="button">
+                <svg viewBox="0 0 24 24" fill="none" width="16" height="16"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" stroke="currentColor" stroke-width="1.8"/><path d="M17 21v-8H7v8M7 3v5h8" stroke="currentColor" stroke-width="1.8"/></svg>
+                Simpan Dokumen
+              </button>
+            </div>
+          </form>
+          <div id="doc-list" class="activity-list" style="margin-top:16px;"></div>
+        </section>
+      </section>
+
+      <!-- Tab: Tetapan -->
+      <section id="tab-tetapan" class="tab-panel" data-panel="tetapan">
+        <div class="grid-2">
+          <section class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Kawalan Pautan Portal</h2>
+            </div>
+            <p class="note">Toggle ON untuk benarkan akses. OFF akan kunci pautan pada portal utama untuk semua device.</p>
+            <div class="toggle-list">
+              <div class="toggle-item"><label class="toggle-label"><input id="link-senaraiNama" type="checkbox" class="toggle-input" /><span class="toggle-switch"></span><span>Senarai Nama</span></label></div>
+              <div class="toggle-item"><label class="toggle-label"><input id="link-kehadiranMurid" type="checkbox" class="toggle-input" /><span class="toggle-switch"></span><span>Kehadiran Murid</span></label></div>
+              <div class="toggle-item"><label class="toggle-label"><input id="link-pibg" type="checkbox" class="toggle-input" /><span class="toggle-switch"></span><span>PIBG</span></label></div>
+              <div class="toggle-item"><label class="toggle-label"><input id="link-kjoGerak" type="checkbox" class="toggle-input" /><span class="toggle-switch"></span><span>KJO Gerak</span></label></div>
+              <div class="toggle-item"><label class="toggle-label"><input id="link-laporanBertugas" type="checkbox" class="toggle-input" /><span class="toggle-switch"></span><span>Laporan Bertugas</span></label></div>
+              <div class="toggle-item"><label class="toggle-label"><input id="link-linkPbd" type="checkbox" class="toggle-input" /><span class="toggle-switch"></span><span>PBD OFFLINE</span></label></div>
+              <div class="toggle-item"><label class="toggle-label"><input id="link-analisisPeperiksaan" type="checkbox" class="toggle-input" /><span class="toggle-switch"></span><span>Sistem Markah Peperiksaan</span></label></div>
+            </div>
+            <div class="actions">
+              <button id="save-link-locks-btn" class="btn btn-primary" type="button">Simpan Kawalan</button>
+            </div>
+            <p id="link-lock-status" class="status-text"></p>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Segmen Aktif</h2>
+            </div>
+            <p class="note">Pilih segmen yang aktif untuk paparan di portal utama.</p>
+            <div class="toggle-list">
+              <div class="toggle-item"><label class="toggle-label"><input type="checkbox" class="toggle-input" checked /><span class="toggle-switch"></span><span>Kurikulum</span></label></div>
+              <div class="toggle-item"><label class="toggle-label"><input type="checkbox" class="toggle-input" checked /><span class="toggle-switch"></span><span>Kokurikulum</span></label></div>
+              <div class="toggle-item"><label class="toggle-label"><input type="checkbox" class="toggle-input" checked /><span class="toggle-switch"></span><span>Hal Ehwal Murid</span></label></div>
+              <div class="toggle-item"><label class="toggle-label"><input type="checkbox" class="toggle-input" checked /><span class="toggle-switch"></span><span>Guru Data</span></label></div>
+              <div class="toggle-item"><label class="toggle-label"><input type="checkbox" class="toggle-input" checked /><span class="toggle-switch"></span><span>Unit Peperiksaan</span></label></div>
+              <div class="toggle-item"><label class="toggle-label"><input type="checkbox" class="toggle-input" checked /><span class="toggle-switch"></span><span>SPBT</span></label></div>
+            </div>
+            <div class="actions">
+              <button class="btn btn-primary" type="button">Simpan Tetapan</button>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- Log Panel -->
+      <section class="panel" style="margin-top:16px;">
+        <div class="panel-header">
+          <h2 class="panel-title">Log Tindakan</h2>
+          <span class="panel-badge">Audit Trail</span>
+        </div>
+        <p class="note">Senarai tindakan terkini untuk semakan sebelum push data sebenar.</p>
+        <div id="action-log-list" class="activity-list">
+          <p class="empty-state">Belum ada tindakan direkodkan.</p>
+        </div>
+      </section>
+    </div>
+
+    <script src="./firebase-config.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="./data/murid-public.js"></script>
+    <script src="./data/murid-sync.js"></script>
+    <script src="./data/murid-local.js"></script>
+    <script>
+      const ADMIN_PASSWORD = "073334118";
+      const ANNOUNCEMENT_STORAGE_KEY = "skmkj_announcements_v1";
+      const DOCUMENT_STORAGE_KEY = "skmkj_documents_v1";
+
+      const gate = document.getElementById("admin-gate");
+      const app = document.getElementById("admin-app");
+      const form = document.getElementById("gate-form");
+      const passwordInput = document.getElementById("gate-password");
+      const errorEl = document.getElementById("gate-error");
+      const tabButtons = Array.from(document.querySelectorAll(".tab-btn"));
+      const tabPanels = Array.from(document.querySelectorAll(".tab-panel"));
+      const annTitle = document.getElementById("ann-title");
+      const annDate = document.getElementById("ann-date");
+      const annSegment = document.getElementById("ann-segment");
+      const annPriority = document.getElementById("ann-priority");
+      const annContent = document.getElementById("ann-content");
+      const annPublishBtn = document.getElementById("ann-publish-btn");
+      const annPreviewList = document.getElementById("ann-preview-list");
+      const addStudentBtn = document.getElementById("add-student-btn");
+      const exitStudentBtn = document.getElementById("exit-student-btn");
+      const resetLocalBtn = document.getElementById("reset-local-btn");
+      const localStudentList = document.getElementById("local-student-list");
+      const studentTotal = document.getElementById("student-total");
+      const studentAdded = document.getElementById("student-added");
+      const studentExited = document.getElementById("student-exited");
+      const studentChanges = document.getElementById("student-changes");
+      const buildSnapshotBtn = document.getElementById("build-snapshot-btn");
+      const previewDiffBtn = document.getElementById("preview-diff-btn");
+      const downloadSnapshotBtn = document.getElementById("download-snapshot-btn");
+      const syncFirebaseBtn = document.getElementById("sync-firebase-btn");
+      const clearSnapshotBtn = document.getElementById("clear-snapshot-btn");
+      const syncFirebaseStatus = document.getElementById("sync-firebase-status");
+      const diffSummary = document.getElementById("diff-summary");
+      const snapshotSummary = document.getElementById("snapshot-summary");
+      const snapshotActive = document.getElementById("snapshot-active");
+      const snapshotExited = document.getElementById("snapshot-exited");
+      const snapshotAdded = document.getElementById("snapshot-added");
+      const snapshotFamily = document.getElementById("snapshot-family");
+      const saveLinkLocksBtn = document.getElementById("save-link-locks-btn");
+      const linkLockStatus = document.getElementById("link-lock-status");
+      const saveDocBtn = document.getElementById("save-doc-btn");
+      const docList = document.getElementById("doc-list");
+      const actionLogList = document.getElementById("action-log-list");
+      const FIREBASE_COLLECTION = "pibg_public_records";
+      const FIREBASE_DOC_ID = "school-record";
+      const FIREBASE_STUDENTS_COLLECTION = "pibg_students";
+      const FIRESTORE_DOC_LIMIT_BYTES = 1048576;
+      const ANNOUNCEMENT_LIMIT = 20;
+      const DEFAULT_PORTAL_LINK_LOCKS = {
+        senaraiNama: false, kehadiranMurid: false, pibg: false,
+        kjoGerak: false, laporanBertugas: false, linkPbd: false, analisisPeperiksaan: false,
+      };
+      const FIRESTORE_CONNECTION_SETTINGS = { experimentalAutoDetectLongPolling: true, useFetchStreams: false };
+      let firebaseDbCache = null;
+
+      // Toast system
+      function showToast(message, type = "info") {
+        const container = document.getElementById("toast-container");
+        const toast = document.createElement("div");
+        toast.className = `toast toast-${type}`;
+        toast.textContent = message;
+        container.appendChild(toast);
+        setTimeout(() => { toast.style.opacity = "0"; toast.style.transform = "translateX(20px)"; setTimeout(() => toast.remove(), 300); }, 3500);
+      }
+
+      // Auth
+      function unlockAdmin() { gate.hidden = true; app.hidden = false; }
+      gate.hidden = false; app.hidden = true;
+
+      form?.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const value = passwordInput?.value?.trim() || "";
+        if (value !== ADMIN_PASSWORD) { if (errorEl) errorEl.textContent = "Password tidak tepat. Cuba lagi."; return; }
+        if (errorEl) errorEl.textContent = "";
+        unlockAdmin();
+        showToast("Selamat datang, Admin!", "success");
+      });
+
+      // Tabs
+      function activateTab(tabName) {
+        tabButtons.forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+        tabPanels.forEach(p => p.classList.toggle("active", p.dataset.panel === tabName));
+      }
+      tabButtons.forEach(b => b.addEventListener("click", () => activateTab(b.dataset.tab || "murid")));
+
+      // Helpers
+      function escapeHtml(v) { return (v ?? "").toString().replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+      function getInputValue(id) { return document.getElementById(id)?.value?.trim() || ""; }
+      function clearInputValue(id) { const el = document.getElementById(id); if (el) el.value = ""; }
+      function formatDateLabel(v) { if (!v) return "Tarikh belum diisi"; const d = new Date(v); if (Number.isNaN(d.getTime())) return v; return d.toLocaleDateString("ms-MY",{day:"2-digit",month:"2-digit",year:"numeric"}); }
+      function formatDateTimeLabel(v) { if (!v) return "Belum ada"; const d = new Date(v); if (Number.isNaN(d.getTime())) return v; return d.toLocaleString("ms-MY",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}); }
+
+      // Student status
+      function renderStudentLocalStatus() {
+        const students = window.MuridLocal?.getMergedStudents() || [];
+        const changes = window.MuridLocal?.loadChanges() || { added: [], exited: {}, logs: [] };
+        const activeCount = students.filter(s => (s.local_status || "Aktif") === "Aktif").length;
+        const addedCount = Array.isArray(changes.added) ? changes.added.length : 0;
+        const exitedCount = Object.keys(changes.exited || {}).length;
+        const updateCount = Object.keys(changes.updates || {}).length;
+        if (studentTotal) studentTotal.textContent = activeCount;
+        if (studentAdded) studentAdded.textContent = addedCount;
+        if (studentExited) studentExited.textContent = exitedCount;
+        if (studentChanges) studentChanges.textContent = addedCount + exitedCount + updateCount;
+        if (!localStudentList) return;
+        const logs = Array.isArray(changes.logs) ? changes.logs.slice(0, 8) : [];
+        if (!logs.length) { localStudentList.innerHTML = '<p class="empty-state">Belum ada perubahan murid local.</p>'; return; }
+        localStudentList.innerHTML = logs.map(item => {
+          const date = new Date(item.at);
+          const label = Number.isNaN(date.getTime()) ? "" : date.toLocaleString("ms-MY",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+          return `<article class="activity-item"><strong>${escapeHtml(item.text)}</strong><p>${escapeHtml(label)}</p></article>`;
+        }).join("");
+        renderActionLog(logs);
+      }
+
+      function renderActionLog(logs) {
+        if (!actionLogList) return;
+        if (!logs || !logs.length) { actionLogList.innerHTML = '<p class="empty-state">Belum ada tindakan direkodkan.</p>'; return; }
+        actionLogList.innerHTML = logs.map(item => {
+          const date = new Date(item.at);
+          const label = Number.isNaN(date.getTime()) ? "" : date.toLocaleString("ms-MY",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
+          return `<article class="activity-item"><strong>${escapeHtml(item.text)}</strong><p>${escapeHtml(label)}</p></article>`;
+        }).join("");
+      }
+
+      // Add/Exit student
+      addStudentBtn?.addEventListener("click", () => {
+        const result = window.MuridLocal?.addStudent({
+          nama: getInputValue("add-name"), no_pengenalan: getInputValue("add-ic"),
+          tahun: getInputValue("add-year"), kelas: getInputValue("add-class"),
+          rumah_sukan: getInputValue("add-house"), unit_beruniform: getInputValue("add-ubb"),
+          sukan_permainan: getInputValue("add-sp"), kelab_persatuan: getInputValue("add-kp"),
+        });
+        if (!result?.ok) { showToast(result?.message || "Murid tidak dapat ditambah.", "error"); return; }
+        ["add-name","add-ic","add-year","add-class","add-house","add-ubb","add-sp","add-kp"].forEach(clearInputValue);
+        renderStudentLocalStatus();
+        showToast("Murid berjaya ditambah (local). Belum sync.", "success");
+      });
+
+      exitStudentBtn?.addEventListener("click", () => {
+        const result = window.MuridLocal?.markExited(getInputValue("remove-ic"), getInputValue("remove-note"));
+        if (!result?.ok) { showToast(result?.message || "Murid tidak dapat ditanda keluar.", "error"); return; }
+        clearInputValue("remove-ic"); clearInputValue("remove-note");
+        renderStudentLocalStatus();
+        showToast("Murid ditanda keluar/pindah.", "success");
+      });
+
+      resetLocalBtn?.addEventListener("click", () => {
+        if (!window.confirm("Reset semua perubahan semakan murid?")) return;
+        window.MuridLocal?.resetLocalChanges();
+        renderStudentLocalStatus(); renderSnapshotPreview();
+        showToast("Perubahan local telah direset.", "info");
+      });
+
+      // Snapshot
+      buildSnapshotBtn?.addEventListener("click", () => {
+        const snapshot = window.MuridLocal?.createPibgSnapshot?.();
+        renderSnapshotPreview(snapshot);
+        showToast("Preview snapshot PIBG dibina.", "success");
+      });
+      downloadSnapshotBtn?.addEventListener("click", () => { downloadSnapshot(window.MuridLocal?.loadPibgSnapshot?.()); });
+      previewDiffBtn?.addEventListener("click", () => { previewStudentDiffOnly(); });
+      syncFirebaseBtn?.addEventListener("click", () => { syncSnapshotToFirebase(); });
+      clearSnapshotBtn?.addEventListener("click", () => { window.MuridLocal?.clearPibgSnapshot?.(); renderSnapshotPreview(null); showToast("Preview cleared.", "info"); });
+
+      function renderSnapshotPreview(snapshot = window.MuridLocal?.loadPibgSnapshot?.()) {
+        const stats = snapshot?.stats || {};
+        if (snapshotActive) snapshotActive.textContent = stats.active || 0;
+        if (snapshotExited) snapshotExited.textContent = stats.exited || 0;
+        if (snapshotAdded) snapshotAdded.textContent = stats.addedLocal || 0;
+        if (snapshotFamily) snapshotFamily.textContent = stats.missingFamilyKey || 0;
+        if (!snapshotSummary) return;
+        if (!snapshot) { snapshotSummary.innerHTML = '<p class="empty-state">Belum ada preview. Klik "Preview Snapshot" untuk mula.</p>'; return; }
+        const notes = [];
+        if (stats.addedLocal) notes.push(`${stats.addedLocal} rekod tambah local.`);
+        if (stats.exited) notes.push(`${stats.exited} rekod keluar/pindah.`);
+        if (stats.missingFamilyKey) notes.push(`${stats.missingFamilyKey} tiada family key.`);
+        if (!notes.length) notes.push("Tiada isu utama dikesan.");
+        snapshotSummary.innerHTML = `
+          <article class="activity-item"><strong>Snapshot: ${escapeHtml(formatDateTimeLabel(snapshot.generatedAt))}</strong><p>Total: ${stats.total || 0} rekod. ${escapeHtml(notes.join(" "))}</p></article>`;
+      }
+
+      function downloadSnapshot(snapshot) {
+        if (!snapshot) { showToast('Bina preview dulu.', "error"); return; }
+        const blob = new Blob([JSON.stringify(snapshot, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url; link.download = `snapshot-pibg-${new Date().toISOString().slice(0,10)}.json`;
+        document.body.appendChild(link); link.click(); link.remove(); URL.revokeObjectURL(url);
+        showToast("JSON dimuat turun.", "success");
+      }
+
+      // Firebase helpers
+      function getFirebaseDb() {
+        if (firebaseDbCache) return firebaseDbCache;
+        const config = window.APP_CONFIG?.firebase || {};
+        const ready = Boolean(config.apiKey && config.authDomain && config.projectId && config.appId);
+        if (!ready || !window.firebase?.firestore) return null;
+        const fbApp = window.firebase.apps.length ? window.firebase.app() : window.firebase.initializeApp(config);
+        const db = fbApp.firestore();
+        try { db.settings(FIRESTORE_CONNECTION_SETTINGS); } catch (e) { console.warn("Firestore settings fallback:", e); }
+        firebaseDbCache = db; return db;
+      }
+      function getAnnouncementDocRef() { const db = getFirebaseDb(); return db ? db.collection(FIREBASE_COLLECTION).doc(FIREBASE_DOC_ID) : null; }
+
+      // Sync helpers
+      function normalizeSyncText(v) { return String(v||"").trim().toUpperCase().replace(/\s+/g," "); }
+      function normalizeSyncIc(v) { return String(v||"").replace(/\D/g,""); }
+      function normalizeSyncPhone(v) { return String(v||"").replace(/\D/g,""); }
+      function normalizeSyncIdentifier(v) { return String(v||"").toUpperCase().replace(/[^0-9A-Z]+/g,""); }
+      function slugSync(v) { return normalizeSyncText(v).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,""); }
+
+      function isWeakFamilyMethod(m) { return ["","student-name","student-parent-name","portal_sync"].includes(String(m||"").trim()); }
+
+      function collectGuardianCandidates(student) {
+        const strong = [];
+        const guardians = [
+          { name: student.guardianName||student.penjaga_1||"", ic: student.guardianIc1||student.no_pengenalan_penjaga_1||"", phone: student.phone||student.telefon_penjaga_1||"" },
+          { name: student.guardian2Name||student.penjaga_2||"", ic: student.guardianIc2||student.no_pengenalan_penjaga_2||"", phone: student.phoneAlt||student.telefon_penjaga_2||"" },
+        ];
+        guardians.forEach(g => {
+          const ic = normalizeSyncIdentifier(g.ic), phone = normalizeSyncPhone(g.phone), nameSlug = slugSync(g.name);
+          if (ic) strong.push({ familyKey:`penjaga-ic-${ic}`, familyMatchMethod:"guardian-ic", priority:1 });
+          if (phone && nameSlug) strong.push({ familyKey:`penjaga-tel-${phone}-${nameSlug}`, familyMatchMethod:"guardian-phone-name", priority:2 });
+        });
+        return { strong, weak: { familyKey:"", familyMatchMethod:"portal_sync" } };
+      }
+
+      function derivePortalFamily(student) {
+        const c = collectGuardianCandidates(student);
+        if (c.strong.length) return [...c.strong].sort((a,b) => a.priority !== b.priority ? a.priority-b.priority : a.familyKey.localeCompare(b.familyKey))[0];
+        return c.weak;
+      }
+
+      function remoteStudentKey(s) { const ic = normalizeSyncIc(s.icNumber||s.ic||s.no_pengenalan); return ic ? `ic:${ic}` : `name:${normalizeSyncText(s.name||s.nama)}|${normalizeSyncText(s.year||s.tahun)}|${normalizeSyncText(s.className||s.kelas)}`; }
+      function portalStudentKey(s) { const ic = normalizeSyncIc(s.icNumber||s.ic||s.no_pengenalan); return ic ? `ic:${ic}` : `name:${normalizeSyncText(s.name||s.nama)}|${normalizeSyncText(s.year||s.tahun)}|${normalizeSyncText(s.className||s.kelas)}`; }
+      function remoteStudentNameKey(s) { return `name:${normalizeSyncText(s.name||s.nama)}|${normalizeSyncText(s.year||s.tahun)}|${normalizeSyncText(s.className||s.kelas)}`; }
+      function portalStudentNameKey(s) { return `name:${normalizeSyncText(s.name||s.nama)}|${normalizeSyncText(s.year||s.tahun)}|${normalizeSyncText(s.className||s.kelas)}`; }
+
+      function mergePortalStudentWithRemote(ps, existing, index) {
+        const pIc = normalizeSyncIc(ps.icNumber||ps.ic||ps.no_pengenalan);
+        const eIc = normalizeSyncIc(existing?.icNumber||existing?.ic||existing?.no_pengenalan);
+        const id = pIc || eIc || existing?.id || ps.id || `portal-${index+1}`;
+        const df = derivePortalFamily(ps);
+        const em = existing?.familyMatchMethod || "";
+        const pmfk = em === "manual" ? String(existing?.familyKey||"").trim() : "";
+        const fk = pmfk || ps.familyKey || df.familyKey || String(existing?.familyKey||"").trim();
+        const fm = pmfk ? "manual" : (ps.familyMatchMethod || df.familyMatchMethod || em || "existing");
+        return { id, name:ps.name||existing?.name||"", ic:pIc||eIc||"", icNumber:pIc||eIc||"",
+          className:ps.className||existing?.className||"", year:ps.year||existing?.year||"",
+          familyKey:fk, familyMatchMethod:fm,
+          guardianName:ps.guardianName||existing?.guardianName||"", guardian2Name:ps.guardian2Name||existing?.guardian2Name||"",
+          guardianIc1:normalizeSyncIdentifier(ps.guardianIc1||existing?.guardianIc1), guardianIc2:normalizeSyncIdentifier(ps.guardianIc2||existing?.guardianIc2),
+          phone:normalizeSyncPhone(ps.phone||existing?.phone), phoneAlt:normalizeSyncPhone(ps.phoneAlt||existing?.phoneAlt),
+          status:ps.status==="keluar"?"keluar":"aktif",
+          normalizedName:normalizeSyncText(ps.name||existing?.name), normalizedIc:pIc||eIc||"",
+          rumahSukan:ps.rumahSukan||existing?.rumahSukan||"", unitBeruniform:ps.unitBeruniform||existing?.unitBeruniform||"",
+          sukanPermainan:ps.sukanPermainan||existing?.sukanPermainan||"", kelabPersatuan:ps.kelabPersatuan||existing?.kelabPersatuan||"",
+        };
+      }
+
+      function buildFirebaseSyncStudents(snapshot, remoteStudents) {
+        const rByKey = new Map(), rByName = new Map();
+        for (const s of remoteStudents||[]) { rByKey.set(remoteStudentKey(s),s); const nk=remoteStudentNameKey(s); if(!rByName.has(nk)) rByName.set(nk,s); }
+        const seen = new Set(), matchedKeys = new Set();
+        const merged = (snapshot.students||[]).map((s,i) => {
+          const k=portalStudentKey(s), nk=portalStudentNameKey(s);
+          const ex = rByKey.get(k)||rByName.get(nk); seen.add(k); seen.add(nk);
+          if(ex){ matchedKeys.add(remoteStudentKey(ex)); matchedKeys.add(remoteStudentNameKey(ex)); }
+          return mergePortalStudentWithRemote(s,ex,i);
+        });
+        for (const s of remoteStudents||[]) {
+          const k=remoteStudentKey(s), nk=remoteStudentNameKey(s);
+          if(seen.has(k)||seen.has(nk)||matchedKeys.has(k)||matchedKeys.has(nk)) continue;
+          merged.push({...s, id:s.id||s.docId||k, docId:s.docId||s.id||k, status:"keluar",
+            inactiveAt:s.inactiveAt||new Date().toISOString(), inactiveReason:s.inactiveReason||"Tiada dalam data KPM terbaru",
+            normalizedName:s.normalizedName||normalizeSyncText(s.name||s.nama), normalizedIc:s.normalizedIc||normalizeSyncIc(s.icNumber||s.ic||s.no_pengenalan)});
+        }
+        return merged;
+      }
+
+      function studentDocId(s,i=0) { const ic=normalizeSyncIc(s.icNumber||s.ic||s.no_pengenalan); if(ic) return ic; return (normalizeSyncText(`${s.name||s.nama||"murid"}-${s.year||s.tahun||""}-${s.className||s.kelas||""}`).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,120))||`murid-${i+1}`; }
+
+      async function commitStudentCollection(db, students) {
+        const now = new Date().toISOString(); let batch = db.batch(), count = 0; const commits = [];
+        function queue(ref,data) { batch.set(ref,data,{merge:true}); count++; if(count>=450){ commits.push(batch.commit()); batch=db.batch(); count=0; } }
+        students.forEach((s,i) => { const id=s.docId||studentDocId(s,i); const {docId,...data}=s; queue(db.collection(FIREBASE_STUDENTS_COLLECTION).doc(id),{...data,id,schoolId:FIREBASE_DOC_ID,updatedAt:now}); });
+        if(count>0) commits.push(batch.commit());
+        await Promise.all(commits);
+      }
+
+      async function loadRemoteStudentsForSync(db, currentData) {
+        const snap = await db.collection(FIREBASE_STUDENTS_COLLECTION).where("schoolId","==",FIREBASE_DOC_ID).get();
+        const arr = []; snap.forEach(d => arr.push({...d.data(), id:d.data()?.id||d.id, docId:d.id}));
+        return arr.length ? arr : (Array.isArray(currentData.students) ? currentData.students : []);
+      }
+
+      // Diff rendering
+      function renderDiffSummary(diff) {
+        if (!diffSummary) return;
+        const c = { added:diff?.added?.length||0, updated:diff?.updated?.length||0, removed:diff?.removed?.length||0, classChanged:diff?.classChanged?.length||0, weakMatched:diff?.weakMatched?.length||0, unmatched:diff?.unmatched?.length||0 };
+        diffSummary.innerHTML = `
+          <div class="stat-card"><strong>${c.added}</strong><span>Baru</span></div>
+          <div class="stat-card"><strong>${c.updated}</strong><span>Update</span></div>
+          <div class="stat-card"><strong>${c.removed}</strong><span>Tiada KPM</span></div>
+          <div class="stat-card"><strong>${c.classChanged}</strong><span>Tukar Kelas</span></div>
+          <div class="stat-card"><strong>${c.weakMatched}</strong><span>Weak</span></div>
+          <div class="stat-card"><strong>${c.unmatched}</strong><span>Gagal</span></div>`;
+      }
+
+      function getDiffName(item,side="new") { const s = side==="old"?item?.oldStudent:item?.newStudent; return s?.name||s?.nama||"-"; }
+      function getDiffClass(s) { return `${s?.year||s?.tahun||""} ${s?.className||s?.kelas||""}`.trim()||"-"; }
+
+      function renderDiffSection(title, items, fn, empty) {
+        const list = (items||[]).slice(0,10);
+        if(!list.length) return `<article class="activity-item"><strong>${escapeHtml(title)}</strong><p>${escapeHtml(empty)}</p></article>`;
+        return `<article class="activity-item"><strong>${escapeHtml(title)} (${items.length}${items.length>10?", 10 pertama":""})</strong><p>${list.map(fn).join("<br>")}</p></article>`;
+      }
+
+      function renderDiffDetails(diff) {
+        if (!snapshotSummary) return;
+        snapshotSummary.innerHTML = [
+          renderDiffSection("Murid Baru",diff?.added,i=>`${escapeHtml(getDiffName(i,"new"))} - ${escapeHtml(getDiffClass(i.newStudent))}`,"Tiada."),
+          renderDiffSection("Murid Keluar",diff?.removed,i=>`${escapeHtml(getDiffName(i,"old"))} - ${escapeHtml(getDiffClass(i.oldStudent))}`,"Tiada."),
+          renderDiffSection("Tukar Kelas",diff?.classChanged,i=>`${escapeHtml(getDiffName(i,"new"))} - ${escapeHtml(getDiffClass(i.oldStudent))} → ${escapeHtml(getDiffClass(i.newStudent))}`,"Tiada."),
+          renderDiffSection("Weak Match",diff?.weakMatched,i=>`${escapeHtml(getDiffName(i,"new"))} - ${escapeHtml(i.reason||"")}`,"Tiada."),
+          renderDiffSection("Unmatched",diff?.unmatched,i=>`${escapeHtml(getDiffName(i,"new"))} - ${escapeHtml(i.reason||"")}`,"Tiada."),
+        ].join("");
+      }
+
+      function buildCommitPlan(diff, old, merged) {
+        return { activeSetUpdate:(merged||[]).filter(s=>s.status!=="keluar").length, removedMarkKeluar:diff?.removed?.length||0, newStudentsAdd:diff?.added?.length||0, documentsNotDeleted:diff?.removed?.length||0, deleteOperationExists:false };
+      }
+
+      function renderCommitPlan(plan) {
+        if (!snapshotSummary) return;
+        snapshotSummary.innerHTML = `<article class="activity-item"><strong>Commit Plan</strong><p>Active set: ${plan.activeSetUpdate} | Mark keluar: ${plan.removedMarkKeluar} | Baru: ${plan.newStudentsAdd} | Delete: tiada</p></article>` + snapshotSummary.innerHTML;
+      }
+
+      async function previewStudentDiffOnly() {
+        const db = getFirebaseDb();
+        if (!db) { showToast("Firebase belum tersedia.", "error"); return; }
+        if (!window.MuridLocal?.buildStudentDiff) { showToast("Diff function belum tersedia.", "error"); return; }
+        if (syncFirebaseStatus) syncFirebaseStatus.textContent = "Membaca Firestore...";
+        if (previewDiffBtn) previewDiffBtn.disabled = true;
+        try {
+          const ref = db.collection(FIREBASE_COLLECTION).doc(FIREBASE_DOC_ID);
+          const snap = await ref.get(); const data = snap.exists ? snap.data()||{} : {};
+          const old = await loadRemoteStudentsForSync(db, data);
+          const latest = window.MuridLocal.buildPibgSnapshot();
+          const diff = window.MuridLocal.buildStudentDiff(old, latest.students||[]);
+          const merged = buildFirebaseSyncStudents(latest, old);
+          const plan = buildCommitPlan(diff, old, merged);
+          renderDiffSummary(diff); renderDiffDetails(diff); renderCommitPlan(plan);
+          if (syncFirebaseStatus) syncFirebaseStatus.textContent = `Diff siap. Baru:${diff.added.length} Update:${diff.updated.length} Keluar:${diff.removed.length}`;
+          showToast("Preview diff siap.", "success");
+        } catch(e) { console.error(e); showToast(`Diff gagal: ${e?.message||e}`, "error"); if(syncFirebaseStatus) syncFirebaseStatus.textContent="Gagal.";
+        } finally { if(previewDiffBtn) previewDiffBtn.disabled=false; }
+      }
+
+      function getJsonByteSize(v) { return new TextEncoder().encode(JSON.stringify(v)).length; }
+
+      async function syncSnapshotToFirebase() {
+        const db = getFirebaseDb();
+        if (!db) { showToast("Firebase belum tersedia.", "error"); return; }
+        const snapshot = window.MuridLocal?.loadPibgSnapshot?.() || window.MuridLocal?.createPibgSnapshot?.();
+        if (!window.MuridLocal?.buildStudentDiff) { showToast("Diff function belum tersedia.", "error"); return; }
+        if (syncFirebaseStatus) syncFirebaseStatus.textContent = "Membaca Firebase...";
+        if (syncFirebaseBtn) syncFirebaseBtn.disabled = true;
+        try {
+          const ref = db.collection(FIREBASE_COLLECTION).doc(FIREBASE_DOC_ID);
+          const snap = await ref.get(); const data = snap.exists ? snap.data()||{} : {};
+          const {students:_,...coreData} = data;
+          const remote = await loadRemoteStudentsForSync(db, data);
+          const diff = window.MuridLocal.buildStudentDiff(remote, snapshot.students||[]);
+          const merged = buildFirebaseSyncStudents(snapshot, remote);
+          const plan = buildCommitPlan(diff, remote, merged);
+          renderDiffSummary(diff); renderDiffDetails(diff); renderCommitPlan(plan);
+          if (diff.unmatched.length > 0) { showToast(`Ada ${diff.unmatched.length} unmatched. Selesaikan dahulu.`, "error"); if(syncFirebaseStatus) syncFirebaseStatus.textContent="Dibatalkan: unmatched."; return; }
+          if (!window.confirm(`Confirm sync?\nBaru: ${diff.added.length}\nUpdate: ${diff.updated.length}\nKeluar: ${diff.removed.length}\nTukar kelas: ${diff.classChanged.length}`)) { if(syncFirebaseStatus) syncFirebaseStatus.textContent="Dibatalkan."; return; }
+          if (syncFirebaseStatus) syncFirebaseStatus.textContent = "Syncing...";
+          const now = new Date().toISOString();
+          const nextData = {...coreData, updatedAt:now, portalSync:{syncedAt:now,source:"portal-sekolah-admin",storage:FIREBASE_STUDENTS_COLLECTION,total:merged.length,active:merged.filter(s=>s.status!=="keluar").length,exited:merged.filter(s=>s.status==="keluar").length}};
+          if (getJsonByteSize(nextData) >= FIRESTORE_DOC_LIMIT_BYTES) throw new Error("Data terlalu besar untuk Firestore.");
+          await commitStudentCollection(db, merged);
+          await ref.set({...nextData, students:window.firebase.firestore.FieldValue.delete()},{merge:true});
+          if(syncFirebaseStatus) syncFirebaseStatus.textContent = `Sync siap: ${merged.filter(s=>s.status!=="keluar").length} aktif, ${merged.filter(s=>s.status==="keluar").length} keluar.`;
+          showToast("Sync Firebase berjaya!", "success");
+        } catch(e) { console.error(e); showToast(`Sync gagal: ${e?.message||e}`, "error"); if(syncFirebaseStatus) syncFirebaseStatus.textContent="Gagal.";
+        } finally { if(syncFirebaseBtn) syncFirebaseBtn.disabled=false; }
+      }
+
+      // Announcements
+      function loadAnnouncements() { try { const r=localStorage.getItem(ANNOUNCEMENT_STORAGE_KEY); if(!r) return []; const p=JSON.parse(r); return Array.isArray(p)?p:[]; } catch(e){ return []; } }
+      function saveAnnouncements(items) { localStorage.setItem(ANNOUNCEMENT_STORAGE_KEY, JSON.stringify(items.slice(0,ANNOUNCEMENT_LIMIT))); }
+      async function loadSharedAnnouncements() { const ref=getAnnouncementDocRef(); if(!ref) return loadAnnouncements(); const snap=await ref.get(); const items=Array.isArray(snap.data()?.announcements)?snap.data().announcements:[]; saveAnnouncements(items); return items; }
+      async function saveSharedAnnouncements(items) { const ref=getAnnouncementDocRef(); const next=items.slice(0,ANNOUNCEMENT_LIMIT); saveAnnouncements(next); if(!ref) return next; const now=new Date().toISOString(); await ref.set({announcements:next,announcementUpdatedAt:now,updatedAt:now},{merge:true}); return next; }
+
+      function renderAnnouncementPreview() {
+        if (!annPreviewList) return;
+        const items = loadAnnouncements().slice(0, 4);
+        if (!items.length) { annPreviewList.innerHTML = '<p class="empty-state">Belum ada pengumuman. Terbitkan untuk papar di portal.</p>'; return; }
+        annPreviewList.innerHTML = items.map(item => `
+          <article class="preview-item"><p class="preview-meta">${escapeHtml(item.segment||"Umum")} • ${escapeHtml(formatDateLabel(item.date||item.createdAt))}</p>
+          <p class="preview-title">${escapeHtml(item.title||"Pengumuman")}</p><p class="preview-content">${escapeHtml(item.content||"")}</p></article>`).join("");
+      }
+
+      annPublishBtn?.addEventListener("click", async () => {
+        const title = annTitle?.value?.trim()||"", content = annContent?.value?.trim()||"";
+        if (!title||!content) { showToast("Isi tajuk dan isi pengumuman.", "error"); return; }
+        const item = { id:Date.now(), title, date:annDate?.value||"", segment:annSegment?.value||"Umum", priority:annPriority?.value||"Biasa", content, createdAt:new Date().toISOString() };
+        const items = loadAnnouncements(); items.unshift(item);
+        annPublishBtn.disabled = true;
+        try { await saveSharedAnnouncements(items); renderAnnouncementPreview(); showToast("Pengumuman diterbitkan!", "success");
+        } catch(e) { showToast(`Gagal: ${e?.message||e}`, "error"); return;
+        } finally { annPublishBtn.disabled = false; }
+        if(annTitle) annTitle.value=""; if(annDate) annDate.value=""; if(annContent) annContent.value="";
+      });
+
+      // Documents
+      function loadDocuments() { try { const r=localStorage.getItem(DOCUMENT_STORAGE_KEY); if(!r) return []; const p=JSON.parse(r); return Array.isArray(p)?p:[]; } catch(e){ return []; } }
+      function saveDocuments(items) { localStorage.setItem(DOCUMENT_STORAGE_KEY, JSON.stringify(items)); }
+
+      function renderDocuments() {
+        if (!docList) return;
+        const docs = loadDocuments();
+        if (!docs.length) { docList.innerHTML = '<p class="empty-state">Belum ada dokumen disimpan.</p>'; return; }
+        docList.innerHTML = docs.map(d => `
+          <article class="activity-item">
+            <strong><a href="${escapeHtml(d.link)}" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;">${escapeHtml(d.title)}</a></strong>
+            <p>${escapeHtml(d.segment)} • ${escapeHtml(formatDateLabel(d.createdAt))}</p>
+          </article>`).join("");
+      }
+
+      saveDocBtn?.addEventListener("click", () => {
+        const title = getInputValue("doc-title"), link = getInputValue("doc-link"), segment = getInputValue("doc-segment");
+        if (!title || !link) { showToast("Isi nama dan pautan dokumen.", "error"); return; }
+        const docs = loadDocuments();
+        docs.unshift({ id: Date.now(), title, link, segment, createdAt: new Date().toISOString() });
+        saveDocuments(docs);
+        clearInputValue("doc-title"); clearInputValue("doc-link");
+        renderDocuments();
+        showToast("Dokumen disimpan.", "success");
+      });
+
+      // Link locks
+      function getPortalLinkLocks() {
+        return { senaraiNama:!document.getElementById("link-senaraiNama")?.checked, kehadiranMurid:!document.getElementById("link-kehadiranMurid")?.checked,
+          pibg:!document.getElementById("link-pibg")?.checked, kjoGerak:!document.getElementById("link-kjoGerak")?.checked,
+          laporanBertugas:!document.getElementById("link-laporanBertugas")?.checked, linkPbd:!document.getElementById("link-linkPbd")?.checked,
+          analisisPeperiksaan:!document.getElementById("link-analisisPeperiksaan")?.checked };
+      }
+      function applyPortalLinkLockInputs(locks={}) {
+        const next = {...DEFAULT_PORTAL_LINK_LOCKS,...locks};
+        Object.entries(next).forEach(([k,v]) => { const el=document.getElementById(`link-${k}`); if(el) el.checked=!v; });
+      }
+      async function loadSharedPortalLinkLocks() {
+        const ref=getAnnouncementDocRef(); if(!ref){ applyPortalLinkLockInputs(DEFAULT_PORTAL_LINK_LOCKS); return; }
+        const snap=await ref.get(); const locks={...DEFAULT_PORTAL_LINK_LOCKS,...(snap.data()?.portalLinkLocks||{})};
+        applyPortalLinkLockInputs(locks); return locks;
+      }
+      async function saveSharedPortalLinkLocks(locks) {
+        const ref=getAnnouncementDocRef(); if(!ref) throw new Error("Firebase belum tersedia.");
+        const now=new Date().toISOString();
+        await ref.set({portalLinkLocks:{...DEFAULT_PORTAL_LINK_LOCKS,...locks},portalLinkLocksUpdatedAt:now,updatedAt:now},{merge:true});
+      }
+
+      saveLinkLocksBtn?.addEventListener("click", async () => {
+        if(linkLockStatus) linkLockStatus.textContent = "Menyimpan...";
+        saveLinkLocksBtn.disabled = true;
+        try { await saveSharedPortalLinkLocks(getPortalLinkLocks()); if(linkLockStatus) linkLockStatus.textContent="Berjaya disimpan."; showToast("Kawalan pautan disimpan.", "success");
+        } catch(e) { if(linkLockStatus) linkLockStatus.textContent=`Gagal: ${e?.message||e}`; showToast("Gagal simpan.", "error");
+        } finally { saveLinkLocksBtn.disabled=false; }
+      });
+
+      // Init
+      async function initAdminPage() {
+        renderAnnouncementPreview(); renderStudentLocalStatus(); renderSnapshotPreview(); renderDocuments();
+        try { await Promise.all([loadSharedAnnouncements(), loadSharedPortalLinkLocks()]); renderAnnouncementPreview();
+        } catch(e) { console.warn("Gagal baca shared data.", e); applyPortalLinkLockInputs(DEFAULT_PORTAL_LINK_LOCKS); }
+      }
+      initAdminPage();
+    </script>
+  </body>
+</html>

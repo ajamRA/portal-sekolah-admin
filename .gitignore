@@ -1,0 +1,13 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Source data (Excel files etc)
+source-data/
+
+# Node
+node_modules/
