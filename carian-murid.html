@@ -357,11 +357,22 @@
         border-bottom: 1px solid var(--border);
       }
       .enrolment-block-total {
-        margin: 0 10px 10px; padding: 8px 12px;
+        margin: 0; padding: 8px 14px;
+        display: grid;
+        grid-template-columns: 1fr repeat(3, 48px);
+        align-items: center; gap: 8px;
         border-radius: var(--radius-sm);
-        font-size: 12px; font-weight: 700; color: var(--primary);
-        background: var(--primary-soft); border: 1px solid rgba(15, 118, 110, 0.12);
-        display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+        font-variant-numeric: tabular-nums;
+        background: var(--primary-soft); border: 1px solid rgba(15, 118, 110, 0.18);
+      }
+      .enrolment-block-total-label {
+        font-size: 11px; font-weight: 800;
+        text-transform: uppercase; letter-spacing: 0.04em;
+        color: var(--primary);
+      }
+      .enrolment-block-total-num {
+        font-size: 14px; font-weight: 800; text-align: center;
+        font-variant-numeric: tabular-nums; color: var(--primary);
       }
       .enrolment-empty {
         padding: 16px 14px; color: var(--muted);
@@ -376,6 +387,7 @@
       }
       .enrolment-footer-table {
         width: 100%; border-collapse: collapse;
+        table-layout: fixed;
       }
       .enrolment-footer-table th,
       .enrolment-footer-table td {
@@ -383,6 +395,8 @@
         border: 1px solid var(--border);
         font-variant-numeric: tabular-nums;
       }
+      .enrolment-footer-table col.col-kelas { width: 50%; }
+      .enrolment-footer-table col.col-murid { width: 16.667%; }
       .enrolment-footer-table th {
         font-size: 10px; font-weight: 700;
         letter-spacing: 0.06em; text-transform: uppercase;
@@ -814,8 +828,10 @@
           const yearGroups = groupEnrolmentRowsByYear(blockData.rows);
           const grandTotalHtml = yearGroups.length > 1
             ? `<div class="enrolment-block-total">
-                <span>Jumlah Keseluruhan</span>
-                <span>L ${blockData.totals.L.toLocaleString("ms-MY")} · P ${blockData.totals.P.toLocaleString("ms-MY")} · ${blockData.totals.jumlah.toLocaleString("ms-MY")} murid</span>
+                <span class="enrolment-block-total-label">Jumlah Keseluruhan</span>
+                <span class="enrolment-block-total-num">${blockData.totals.L.toLocaleString("ms-MY")}</span>
+                <span class="enrolment-block-total-num">${blockData.totals.P.toLocaleString("ms-MY")}</span>
+                <span class="enrolment-block-total-num">${blockData.totals.jumlah.toLocaleString("ms-MY")}</span>
               </div>`
             : "";
 
@@ -850,6 +866,7 @@
           const footer = document.getElementById("enrolment-footer");
           footer.innerHTML = `
             <table class="enrolment-footer-table">
+              <colgroup><col class="col-kelas"><col class="col-murid"><col class="col-murid"><col class="col-murid"></colgroup>
               <thead>
                 <tr>
                   <th>Jumlah Kelas</th>
