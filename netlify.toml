@@ -1,0 +1,13 @@
+[build]
+  command = "cd workflow-app && npm ci && npm run build"
+  publish = "."
+
+[[redirects]]
+  from = "/workflow-view.html"
+  to = "/workflow/"
+  status = 302
+
+[[redirects]]
+  from = "/workflow"
+  to = "/workflow/"
+  status = 301

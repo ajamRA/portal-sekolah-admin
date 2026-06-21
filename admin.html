@@ -7,6 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./assets/theme.css" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
@@ -73,6 +74,7 @@
         text-align: center;
       }
       .gate-icon { color: var(--accent); margin-bottom: 16px; }
+      .admin-kicker { margin: 0 0 6px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.72rem; font-weight: 800; }
       .gate-title { margin: 0 0 6px; font-size: 1.5rem; font-weight: 800; }
       .gate-subtitle { margin: 0 0 20px; color: var(--muted); font-size: 0.92rem; }
       .gate-form { display: grid; gap: 14px; text-align: left; }
@@ -101,6 +103,11 @@
         padding: 8px 14px; border-radius: var(--radius-pill);
         border: 1px solid rgba(22,163,74,0.2); background: var(--success-light);
         font-size: 0.78rem; font-weight: 700; color: #166534;
+      }
+      .header-badge.module-badge {
+        border-color: rgba(183, 138, 61, 0.24);
+        background: linear-gradient(135deg, rgba(15, 118, 110, 0.1), rgba(183, 138, 61, 0.08));
+        color: var(--accent);
       }
       .badge-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); animation: pulse 2s infinite; }
       @keyframes pulse { 0%,100%{ opacity:1; } 50%{ opacity:0.4; } }
@@ -285,6 +292,7 @@
             <circle cx="12" cy="15.5" r="1.5" fill="currentColor"/>
           </svg>
         </div>
+        <p class="admin-kicker">Portal Modul SKMKJ</p>
         <h1 class="gate-title">Admin Portal</h1>
         <p class="gate-subtitle">Masukkan password untuk akses ruang pentadbiran.</p>
         <form id="gate-form" class="gate-form">
@@ -308,6 +316,7 @@
             <svg viewBox="0 0 24 24" fill="none" width="18" height="18"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
           <div>
+            <p class="admin-kicker">Portal Modul SKMKJ</p>
             <h1 class="header-title">Admin Portal</h1>
             <p class="header-sub">SK Mohd Khir Johari</p>
           </div>
@@ -317,6 +326,7 @@
             <span class="badge-dot"></span>
             Firebase Connected
           </span>
+          <span class="header-badge module-badge">Kawalan Modul</span>
         </div>
       </header>
 
@@ -642,8 +652,9 @@
               <div class="toggle-item"><label class="toggle-label"><input id="link-pibg" type="checkbox" class="toggle-input" /><span class="toggle-switch"></span><span>PIBG</span></label></div>
               <div class="toggle-item"><label class="toggle-label"><input id="link-kjoGerak" type="checkbox" class="toggle-input" /><span class="toggle-switch"></span><span>KJO Gerak</span></label></div>
               <div class="toggle-item"><label class="toggle-label"><input id="link-laporanBertugas" type="checkbox" class="toggle-input" /><span class="toggle-switch"></span><span>Laporan Bertugas</span></label></div>
-              <div class="toggle-item"><label class="toggle-label"><input id="link-linkPbd" type="checkbox" class="toggle-input" /><span class="toggle-switch"></span><span>PBD OFFLINE</span></label></div>
+              <div class="toggle-item"><label class="toggle-label"><input id="link-linkPbd" type="checkbox" class="toggle-input" /><span class="toggle-switch"></span><span>PBD Offline</span></label></div>
               <div class="toggle-item"><label class="toggle-label"><input id="link-analisisPeperiksaan" type="checkbox" class="toggle-input" /><span class="toggle-switch"></span><span>Sistem Markah Peperiksaan</span></label></div>
+              <div class="toggle-item"><label class="toggle-label"><input id="link-kokurikulum" type="checkbox" class="toggle-input" /><span class="toggle-switch"></span><span>Pencapaian Kokurikulum</span></label></div>
             </div>
             <div class="actions">
               <button id="save-link-locks-btn" class="btn btn-primary" type="button">Simpan Kawalan</button>
@@ -742,6 +753,7 @@
       const DEFAULT_PORTAL_LINK_LOCKS = {
         senaraiNama: false, kehadiranMurid: false, pibg: false,
         kjoGerak: false, laporanBertugas: false, linkPbd: false, analisisPeperiksaan: false,
+        kokurikulum: false,
       };
       const FIRESTORE_CONNECTION_SETTINGS = { experimentalAutoDetectLongPolling: true, useFetchStreams: false };
       let firebaseDbCache = null;
@@ -1141,7 +1153,8 @@
         return { senaraiNama:!document.getElementById("link-senaraiNama")?.checked, kehadiranMurid:!document.getElementById("link-kehadiranMurid")?.checked,
           pibg:!document.getElementById("link-pibg")?.checked, kjoGerak:!document.getElementById("link-kjoGerak")?.checked,
           laporanBertugas:!document.getElementById("link-laporanBertugas")?.checked, linkPbd:!document.getElementById("link-linkPbd")?.checked,
-          analisisPeperiksaan:!document.getElementById("link-analisisPeperiksaan")?.checked };
+          analisisPeperiksaan:!document.getElementById("link-analisisPeperiksaan")?.checked,
+          kokurikulum:!document.getElementById("link-kokurikulum")?.checked };
       }
       function applyPortalLinkLockInputs(locks={}) {
         const next = {...DEFAULT_PORTAL_LINK_LOCKS,...locks};

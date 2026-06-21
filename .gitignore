@@ -11,3 +11,7 @@ source-data/
 
 # Node
 node_modules/
+workflow-app/node_modules/
+
+# Local Netlify folder
+.netlify

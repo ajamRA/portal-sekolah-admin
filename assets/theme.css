@@ -1,0 +1,105 @@
+/* SKMKJ shared theme tokens.
+   Keep this file backend-free so standalone apps can copy/import it safely. */
+
+:root {
+  --skmkj-font-sans: "Manrope", "Inter", "DM Sans", "Segoe UI", system-ui, sans-serif;
+  --skmkj-font-display: "Fraunces", "Manrope", "Inter", serif;
+
+  --skmkj-primary: #0f766e;
+  --skmkj-primary-hover: #0d6b64;
+  --skmkj-primary-soft: rgba(15, 118, 110, 0.12);
+  --skmkj-gold: #b78a3d;
+  --skmkj-gold-soft: rgba(183, 138, 61, 0.12);
+
+  --skmkj-murid: #2563eb;
+  --skmkj-akademik: #7c3aed;
+  --skmkj-pengurusan: #dc2626;
+  --skmkj-koko: #ea580c;
+  --skmkj-tempahan: #0891b2;
+  --skmkj-kreatif: #db2777;
+
+  --skmkj-bg-warm-a: #f7f4ee;
+  --skmkj-bg-warm-b: #ece5d9;
+  --skmkj-panel: rgba(255, 251, 245, 0.84);
+  --skmkj-panel-solid: #fffbf5;
+  --skmkj-border: rgba(102, 106, 128, 0.16);
+  --skmkj-text: #202534;
+  --skmkj-muted: #647084;
+
+  --skmkj-radius-sm: 12px;
+  --skmkj-radius-md: 18px;
+  --skmkj-radius-lg: 24px;
+  --skmkj-radius-xl: 28px;
+  --skmkj-radius-pill: 999px;
+
+  --skmkj-shadow-sm: 0 4px 12px rgba(28, 33, 48, 0.06);
+  --skmkj-shadow-md: 0 12px 32px rgba(28, 33, 48, 0.1);
+  --skmkj-shadow-lg: 0 24px 56px rgba(28, 33, 48, 0.14);
+  --skmkj-glass-shadow:
+    0 30px 80px rgba(28, 33, 48, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.78);
+
+  --skmkj-duration-fast: 150ms;
+  --skmkj-duration-base: 200ms;
+  --skmkj-ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.skmkj-shell {
+  font-family: var(--skmkj-font-sans);
+  color: var(--skmkj-text);
+}
+
+.skmkj-card {
+  border: 1px solid var(--skmkj-border);
+  border-radius: var(--skmkj-radius-lg);
+  background: var(--skmkj-panel);
+  box-shadow: var(--skmkj-shadow-md);
+}
+
+.skmkj-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: var(--skmkj-radius-sm);
+  padding: 10px 16px;
+  font: inherit;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform var(--skmkj-duration-fast) var(--skmkj-ease),
+    box-shadow var(--skmkj-duration-fast) var(--skmkj-ease),
+    border-color var(--skmkj-duration-fast) var(--skmkj-ease);
+}
+
+.skmkj-button:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--skmkj-shadow-sm);
+}
+
+.skmkj-button-primary {
+  color: #fff;
+  background: linear-gradient(135deg, var(--skmkj-primary), #0d9488);
+}
+
+.skmkj-focusable:focus-visible,
+.skmkj-button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.18);
+}
+
+.skmkj-meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--skmkj-border);
+  border-radius: var(--skmkj-radius-pill);
+  padding: 5px 10px;
+  color: var(--skmkj-muted);
+  background: rgba(255, 255, 255, 0.72);
+  font-size: 0.75rem;
+  font-weight: 800;
+}

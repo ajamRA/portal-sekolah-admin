@@ -7,6 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./assets/theme.css" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
@@ -23,6 +24,14 @@
         --accent-soft: rgba(15, 118, 110, 0.12);
         --navy-soft: rgba(45, 76, 122, 0.12);
         --gold-soft: rgba(183, 138, 61, 0.12);
+        --c-murid: #2563eb;
+        --c-murid-soft: rgba(37, 99, 235, 0.12);
+        --c-akademik: #7c3aed;
+        --c-akademik-soft: rgba(124, 58, 237, 0.12);
+        --c-pengurusan: #dc2626;
+        --c-pengurusan-soft: rgba(220, 38, 38, 0.1);
+        --c-koko: #ea580c;
+        --c-koko-soft: rgba(234, 88, 12, 0.1);
       }
 
       * {
@@ -172,6 +181,25 @@
         line-height: 1.7;
       }
 
+      .school-motto {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 12px;
+        padding: 8px 14px;
+        background: linear-gradient(135deg, rgba(15, 118, 110, 0.1), rgba(183, 138, 61, 0.08));
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        text-transform: uppercase;
+      }
+      .school-motto::before {
+        content: "✦";
+        color: #b78a3d;
+      }
+
       .hero-meta {
         margin-top: 18px;
         display: flex;
@@ -207,6 +235,75 @@
         gap: 16px;
         margin-bottom: 22px;
       }
+
+      .category-section {
+        margin-bottom: 22px;
+      }
+
+      .category-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+        padding: 0 4px;
+      }
+
+      .category-bullet {
+        width: 4px;
+        height: 22px;
+        border-radius: 999px;
+        background: var(--accent);
+      }
+
+      .category-bullet.murid { background: var(--c-murid); }
+      .category-bullet.akademik { background: var(--c-akademik); }
+      .category-bullet.pengurusan { background: var(--c-pengurusan); }
+      .category-bullet.koko { background: var(--c-koko); }
+
+      .category-title {
+        font-size: 0.85rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--text);
+      }
+
+      .category-count {
+        margin-left: auto;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--muted);
+        background: rgba(0, 0, 0, 0.04);
+        padding: 3px 10px;
+        border-radius: 999px;
+      }
+
+      /* Color-coded link icons */
+      .link-btn[data-cat="murid"] .link-icon {
+        background: linear-gradient(145deg, rgba(37, 99, 235, 0.1), rgba(37, 99, 235, 0.04));
+        border-color: rgba(37, 99, 235, 0.18);
+        color: var(--c-murid);
+      }
+      .link-btn[data-cat="akademik"] .link-icon {
+        background: linear-gradient(145deg, rgba(124, 58, 237, 0.1), rgba(124, 58, 237, 0.04));
+        border-color: rgba(124, 58, 237, 0.18);
+        color: var(--c-akademik);
+      }
+      .link-btn[data-cat="pengurusan"] .link-icon {
+        background: linear-gradient(145deg, rgba(220, 38, 38, 0.08), rgba(220, 38, 38, 0.03));
+        border-color: rgba(220, 38, 38, 0.18);
+        color: var(--c-pengurusan);
+      }
+      .link-btn[data-cat="koko"] .link-icon {
+        background: linear-gradient(145deg, rgba(234, 88, 12, 0.1), rgba(234, 88, 12, 0.03));
+        border-color: rgba(234, 88, 12, 0.18);
+        color: var(--c-koko);
+      }
+
+      .link-btn[data-cat="murid"]:hover { border-color: rgba(37, 99, 235, 0.3); }
+      .link-btn[data-cat="akademik"]:hover { border-color: rgba(124, 58, 237, 0.3); }
+      .link-btn[data-cat="pengurusan"]:hover { border-color: rgba(220, 38, 38, 0.3); }
+      .link-btn[data-cat="koko"]:hover { border-color: rgba(234, 88, 12, 0.3); }
 
       .ann-layout {
         display: grid;
@@ -280,6 +377,9 @@
       .link-btn.disabled {
         cursor: not-allowed;
         opacity: 0.66;
+        pointer-events: auto;
+        user-select: none;
+        -webkit-user-select: none;
       }
 
       .link-btn.disabled:hover {
@@ -345,6 +445,50 @@
         font-size: 0.9rem;
         font-weight: 500;
         line-height: 1.55;
+      }
+
+      .link-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 12px;
+      }
+
+      .link-meta-badge {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid rgba(118, 115, 126, 0.16);
+        border-radius: 999px;
+        padding: 4px 9px;
+        color: #566176;
+        background: rgba(255, 255, 255, 0.7);
+        font-size: 0.7rem;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+      }
+
+      .link-meta-badge.status-active {
+        border-color: rgba(22, 163, 74, 0.24);
+        color: #166534;
+        background: rgba(22, 163, 74, 0.1);
+      }
+
+      .link-meta-badge.status-legacy {
+        border-color: rgba(183, 138, 61, 0.24);
+        color: #7b4f00;
+        background: rgba(255, 246, 221, 0.92);
+      }
+
+      .link-meta-badge.status-beta {
+        border-color: rgba(37, 99, 235, 0.24);
+        color: #1e40af;
+        background: rgba(37, 99, 235, 0.1);
+      }
+
+      .link-meta-badge.status-locked {
+        border-color: rgba(220, 38, 38, 0.24);
+        color: #991b1b;
+        background: rgba(220, 38, 38, 0.08);
       }
 
       .link-lock-note {
@@ -508,6 +652,70 @@
         font-size: 0.9rem;
       }
 
+      /* ===== SPLASH SCREEN ===== */
+      .splash-screen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 99999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(145deg, #1a1a2e, #16213e, #0f3460);
+        transition: opacity 0.6s ease, visibility 0.6s ease;
+      }
+      .splash-screen.hide {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .splash-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+      }
+      .splash-logo {
+        width: 80px;
+        height: 80px;
+        object-fit: contain;
+        border-radius: 20px;
+        background: rgba(255,255,255,0.1);
+        padding: 10px;
+        border: 1px solid rgba(255,255,255,0.15);
+        animation: splashPulse 1.5s ease-in-out infinite;
+      }
+      .greeting-svg-filter {
+        position: absolute;
+        width: 0;
+        height: 0;
+      }
+      .splash-morph {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100vw;
+        height: 60px;
+      }
+      .splash-text {
+        position: absolute;
+        display: inline-block;
+        font-family: "Manrope", sans-serif;
+        font-size: clamp(1.8rem, 5vw, 2.8rem);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #ffffff;
+        user-select: none;
+        white-space: nowrap;
+      }
+      @keyframes splashPulse {
+        0%, 100% { transform: scale(1); opacity: 0.9; }
+        50% { transform: scale(1.05); opacity: 1; }
+      }
+
       @media (max-width: 640px) {
         body {
           padding: 12px;
@@ -586,6 +794,24 @@
     </style>
   </head>
   <body>
+    <!-- Splash Screen (outside portal) -->
+    <div class="splash-screen" id="splash-screen">
+      <svg class="greeting-svg-filter" aria-hidden="true">
+        <defs>
+          <filter id="gooey-threshold">
+            <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 255 -140"/>
+          </filter>
+        </defs>
+      </svg>
+      <div class="splash-content">
+        <img src="./logo-sekolah.png" alt="Logo" class="splash-logo">
+        <div class="splash-morph" style="filter: url(#gooey-threshold)">
+          <span class="splash-text" id="greeting-text1"></span>
+          <span class="splash-text" id="greeting-text2"></span>
+        </div>
+      </div>
+    </div>
+
     <main class="portal">
       <section class="hero">
         <div class="brand">
@@ -595,6 +821,12 @@
             <h1>SK Mohd Khir Johari</h1>
           </div>
           <div class="brand-actions">
+            <a class="admin-btn" href="./workflow/" aria-label="Buka peta navigasi modul">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 3v12M18 9v12M6 15h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+              Peta
+            </a>
             <a id="admin-link" class="admin-btn" href="./admin.html" aria-label="Buka halaman admin">
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M7 11V8a5 5 0 1 1 10 0v3" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
@@ -606,6 +838,7 @@
         </div>
         <div class="hero-intro">
           <p class="hero-copy">Pusat akses pantas untuk modul utama sekolah, pengumuman semasa, dan rujukan harian staf dalam satu paparan yang lebih kemas.</p>
+          <span class="school-motto">Berilmu &middot; Berjasa</span>
           <div class="hero-meta">
             <span class="hero-pill"><span class="hero-dot"></span>Modul tersusun</span>
             <span class="hero-pill"><span class="hero-dot"></span>Pengumuman shared</span>
@@ -613,8 +846,15 @@
           </div>
         </div>
       </section>
-      <section class="links">
-        <a class="link-btn" href="./carian-murid.html" data-link-key="senaraiNama">
+      <div id="portal-module-sections">
+      <section class="category-section">
+        <div class="category-header">
+          <span class="category-bullet murid"></span>
+          <span class="category-title">Murid & Keluarga</span>
+          <span class="category-count">3 modul</span>
+        </div>
+        <div class="links">
+          <a class="link-btn" data-cat="murid" href="./carian-murid.html" data-link-key="senaraiNama">
           <span class="link-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none">
               <path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H15.5A3.5 3.5 0 0 1 19 19.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
@@ -627,7 +867,7 @@
             <span class="link-lock-note">Pautan ini dikunci oleh admin buat sementara waktu.</span>
           </span>
         </a>
-        <a class="link-btn" href="https://kehadirankjo.netlify.app/landing-dummy" target="_blank" rel="noopener noreferrer" data-link-key="kehadiranMurid">
+        <a class="link-btn" data-cat="murid" href="https://kehadirankjo.netlify.app/landing-dummy.html" target="_blank" rel="noopener noreferrer" data-link-key="kehadiranMurid">
           <span class="link-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none">
               <path d="M7 3.5V6.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
@@ -643,7 +883,7 @@
             <span class="link-lock-note">Pautan ini dikunci oleh admin buat sementara waktu.</span>
           </span>
         </a>
-        <a class="link-btn" href="https://pibgkjo.netlify.app/" target="_blank" rel="noopener noreferrer" data-link-key="pibg">
+        <a class="link-btn" data-cat="murid" href="https://pibgkjo.netlify.app/" target="_blank" rel="noopener noreferrer" data-link-key="pibg">
           <span class="link-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none">
               <path d="M5 8.5H19" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
@@ -658,7 +898,17 @@
             <span class="link-lock-note">Pautan ini dikunci oleh admin buat sementara waktu.</span>
           </span>
         </a>
-        <a class="link-btn" href="https://kjogerak.netlify.app/" target="_blank" rel="noopener noreferrer" data-link-key="kjoGerak">
+        </div>
+      </section>
+
+      <section class="category-section">
+        <div class="category-header">
+          <span class="category-bullet pengurusan"></span>
+          <span class="category-title">Pengurusan & Pentadbiran</span>
+          <span class="category-count">2 modul</span>
+        </div>
+        <div class="links">
+        <a class="link-btn" data-cat="pengurusan" href="https://kjogerak.netlify.app/" target="_blank" rel="noopener noreferrer" data-link-key="kjoGerak">
           <span class="link-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none">
               <path d="M12 6V12L15.5 14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
@@ -671,7 +921,7 @@
             <span class="link-lock-note">Pautan ini dikunci oleh admin buat sementara waktu.</span>
           </span>
         </a>
-        <a class="link-btn" href="https://kjobertugas.netlify.app/" target="_blank" rel="noopener noreferrer" data-link-key="laporanBertugas">
+        <a class="link-btn" data-cat="pengurusan" href="https://kjobertugas.netlify.app/" target="_blank" rel="noopener noreferrer" data-link-key="laporanBertugas">
           <span class="link-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none">
               <path d="M8 4.5H16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
@@ -687,7 +937,17 @@
             <span class="link-lock-note">Pautan ini dikunci oleh admin buat sementara waktu.</span>
           </span>
         </a>
-        <a class="link-btn" href="https://analisispbdskmkj.my.canva.site/sistem-analisis-pbd-sk-mohd-khir-johari" target="_blank" rel="noopener noreferrer" data-link-key="linkPbd">
+        </div>
+      </section>
+
+      <section class="category-section">
+        <div class="category-header">
+          <span class="category-bullet akademik"></span>
+          <span class="category-title">Akademik & Penilaian</span>
+          <span class="category-count">2 modul</span>
+        </div>
+        <div class="links">
+        <a class="link-btn" data-cat="akademik" href="https://pbdskmkj.netlify.app/" target="_blank" rel="noopener noreferrer" data-link-key="linkPbd">
           <span class="link-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none">
               <path d="M7 5H17" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
@@ -697,12 +957,12 @@
             </svg>
           </span>
           <span class="link-copy">
-            <span class="link-label">PBD OFFLINE</span>
+            <span class="link-label">PBD Offline</span>
             <span class="link-note">Isi Markah PBD offline</span>
             <span class="link-lock-note">Pautan ini dikunci oleh admin buat sementara waktu.</span>
           </span>
         </a>
-        <a class="link-btn" href="https://school-exam-analysis-qm81.bolt.host/" target="_blank" rel="noopener noreferrer" data-link-key="analisisPeperiksaan">
+        <a class="link-btn" data-cat="akademik" href="https://school-exam-analysis-qm81.bolt.host/" target="_blank" rel="noopener noreferrer" data-link-key="analisisPeperiksaan">
           <span class="link-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none">
               <path d="M6.5 6.5H17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
@@ -719,7 +979,35 @@
             <span class="link-lock-note">Pautan ini dikunci oleh admin buat sementara waktu.</span>
           </span>
         </a>
+        </div>
       </section>
+
+      <section class="category-section">
+        <div class="category-header">
+          <span class="category-bullet koko"></span>
+          <span class="category-title">Kokurikulum</span>
+          <span class="category-count">1 modul</span>
+        </div>
+        <div class="links">
+        <a class="link-btn" data-cat="koko" href="https://kokurikulumkjo.netlify.app/" target="_blank" rel="noopener noreferrer" data-link-key="kokurikulum">
+          <span class="link-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M8 21h8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+              <path d="M12 17v4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+              <path d="M7 4h10v5a5 5 0 0 1-10 0V4z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" />
+              <path d="M17 5h2a2 2 0 0 1 2 2v1a3 3 0 0 1-3 3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+              <path d="M7 5H5a2 2 0 0 0-2 2v1a3 3 0 0 0 3 3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="link-copy">
+            <span class="link-label">PENCAPAIAN KOKURIKULUM</span>
+            <span class="link-note">Sistem rekod pencapaian unit kokurikulum</span>
+            <span class="link-lock-note">Pautan ini dikunci oleh admin buat sementara waktu.</span>
+          </span>
+        </a>
+        </div>
+      </section>
+      </div>
       <section class="ann-layout">
         <section class="ann-panel">
           <h2 class="ann-title">Pengumuman Terkini</h2>
@@ -732,6 +1020,7 @@
       </section>
     </main>
     <script src="./firebase-config.js"></script>
+    <script src="./data/portal-modules.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
     <script>
@@ -746,6 +1035,7 @@
         laporanBertugas: false,
         linkPbd: false,
         analisisPeperiksaan: false,
+        kokurikulum: false,
       };
       const FIRESTORE_CONNECTION_SETTINGS = {
         experimentalAutoDetectLongPolling: true,
@@ -812,14 +1102,152 @@
           if (!link.dataset.originalHref) {
             link.dataset.originalHref = link.getAttribute("href") || "";
           }
+          if (!link.dataset.originalTarget) {
+            link.dataset.originalTarget = link.getAttribute("target") || "";
+          }
           link.classList.toggle("disabled", locked);
           link.setAttribute("aria-disabled", locked ? "true" : "false");
           if (locked) {
+            link.removeAttribute("href");
+            link.removeAttribute("target");
+            link.removeAttribute("rel");
             link.setAttribute("tabindex", "-1");
           } else {
+            const href = link.dataset.originalHref || "";
+            if (href) link.setAttribute("href", href);
+            else link.removeAttribute("href");
+            const target = link.dataset.originalTarget || "";
+            if (target) {
+              link.setAttribute("target", target);
+              link.setAttribute("rel", "noopener noreferrer");
+            } else {
+              link.removeAttribute("target");
+              link.removeAttribute("rel");
+            }
             link.removeAttribute("tabindex");
           }
         });
+      }
+
+      function bindPortalLinkGuard() {
+        const root = document.getElementById("portal-module-sections");
+        if (!root || root.dataset.linkGuardBound === "1") return;
+        root.dataset.linkGuardBound = "1";
+
+        const blockLockedLink = (event) => {
+          const link = event.target instanceof Element ? event.target.closest(".link-btn[data-link-key]") : null;
+          if (!(link instanceof HTMLAnchorElement)) return;
+          if (!link.classList.contains("disabled")) return;
+          event.preventDefault();
+          event.stopPropagation();
+          if (typeof event.stopImmediatePropagation === "function") {
+            event.stopImmediatePropagation();
+          }
+          return false;
+        };
+
+        root.addEventListener("click", blockLockedLink, true);
+        root.addEventListener("touchend", blockLockedLink, { capture: true, passive: false });
+        root.addEventListener("keydown", (event) => {
+          if (event.key !== "Enter" && event.key !== " ") return;
+          blockLockedLink(event);
+        }, true);
+      }
+
+      function getPortalModulesByKey() {
+        const modules = Array.isArray(window.SKMKJ_PORTAL?.modules) ? window.SKMKJ_PORTAL.modules : [];
+        return new Map(modules.map((module) => [module.key, module]));
+      }
+
+      function getModuleIcon(category) {
+        const icons = {
+          murid: '<path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H15.5A3.5 3.5 0 0 1 19 19.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" /><circle cx="12" cy="9" r="3.5" stroke="currentColor" stroke-width="1.9" />',
+          pengurusan: '<path d="M12 6V12L15.5 14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" /><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.9" />',
+          akademik: '<path d="M7 5H17" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" /><path d="M7 10H17" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" /><path d="M7 15H13" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" /><rect x="4.5" y="3.5" width="15" height="17" rx="2.5" stroke="currentColor" stroke-width="1.9" />',
+          koko: '<path d="M8 21h8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" /><path d="M12 17v4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" /><path d="M7 4h10v5a5 5 0 0 1-10 0V4z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" />',
+        };
+        return icons[category] || icons.murid;
+      }
+
+      function renderPortalModules() {
+        const root = document.getElementById("portal-module-sections");
+        const categories = Array.isArray(window.SKMKJ_PORTAL?.categories) ? window.SKMKJ_PORTAL.categories : [];
+        const modules = Array.isArray(window.SKMKJ_PORTAL?.modules) ? window.SKMKJ_PORTAL.modules : [];
+        if (!root || !categories.length || !modules.length) return;
+
+        root.innerHTML = categories
+          .map((category) => {
+            const categoryModules = modules.filter((module) => module.category === category.key);
+            if (!categoryModules.length) return "";
+            return `
+              <section class="category-section">
+                <div class="category-header">
+                  <span class="category-bullet ${escapeHtml(category.key)}"></span>
+                  <span class="category-title">${escapeHtml(category.label)}</span>
+                  <span class="category-count">${categoryModules.length} modul</span>
+                </div>
+                <div class="links">
+                  ${categoryModules.map((module) => renderPortalModuleCard(module)).join("")}
+                </div>
+              </section>
+            `;
+          })
+          .join("");
+      }
+
+      function renderPortalModuleCard(module) {
+        const isExternal = module.mode !== "internal";
+        const targetAttrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : "";
+        return `
+          <a class="link-btn" data-cat="${escapeHtml(module.category)}" href="${escapeHtml(module.href)}"${targetAttrs} data-link-key="${escapeHtml(module.key)}">
+            <span class="link-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">${getModuleIcon(module.category)}</svg>
+            </span>
+            <span class="link-copy">
+              <span class="link-label">${escapeHtml(module.label)}</span>
+              <span class="link-note">${escapeHtml(module.note || "")}</span>
+              <span class="link-lock-note">Pautan ini dikunci oleh admin buat sementara waktu.</span>
+            </span>
+          </a>
+        `;
+      }
+
+      function decoratePortalModuleCards() {
+        const modulesByKey = getPortalModulesByKey();
+        document.querySelectorAll(".link-btn[data-link-key]").forEach((link) => {
+          const module = modulesByKey.get(link.dataset.linkKey || "");
+          const copy = link.querySelector(".link-copy");
+          if (!module || !copy || copy.querySelector(".link-meta")) return;
+
+          const meta = document.createElement("span");
+          meta.className = "link-meta";
+          const labels = [
+            { label: module.status ? formatModuleStatus(module.status) : "Aktif", className: `status-${module.status || "active"}` },
+            { label: module.mode === "internal" ? "Dalam Portal" : "Aplikasi Luar", className: "" },
+            { label: module.backend || "", className: "" },
+          ].filter((item) => item.label);
+
+          meta.innerHTML = labels
+            .map((item) => `<span class="link-meta-badge ${escapeHtml(item.className)}">${escapeHtml(item.label)}</span>`)
+            .join("");
+          copy.appendChild(meta);
+        });
+
+        document.querySelectorAll(".category-section").forEach((section) => {
+          const count = section.querySelectorAll(".link-btn[data-link-key]").length;
+          const countEl = section.querySelector(".category-count");
+          if (countEl) countEl.textContent = `${count} modul`;
+        });
+      }
+
+      function formatModuleStatus(status) {
+        const labels = {
+          active: "Aktif",
+          legacy: "Legacy",
+          locked: "Dikunci",
+          beta: "Beta",
+        };
+        return labels[status] || status;
       }
 
       function formatDateLabel(value) {
@@ -908,16 +1336,11 @@
         }
       });
 
-      document.querySelector(".links")?.addEventListener("click", (event) => {
-        const target = event.target;
-        if (!(target instanceof Element)) return;
-        const link = target.closest(".link-btn[data-link-key]");
-        if (!(link instanceof HTMLAnchorElement)) return;
-        if (!link.classList.contains("disabled")) return;
-        event.preventDefault();
-      });
+      bindPortalLinkGuard();
 
       async function initPortalAnnouncements() {
+        renderPortalModules();
+        decoratePortalModuleCards();
         renderAnnouncements();
         applyPortalLinkLocks(DEFAULT_PORTAL_LINK_LOCKS);
         try {
@@ -930,6 +1353,96 @@
       }
 
       initPortalAnnouncements();
+    </script>
+
+    <script>
+      // ===== SPLASH SCREEN WITH GOOEY TEXT =====
+      (function() {
+        const splash = document.getElementById('splash-screen');
+        const text1 = document.getElementById('greeting-text1');
+        const text2 = document.getElementById('greeting-text2');
+        if (!splash || !text1 || !text2) return;
+
+        // Determine greeting based on time
+        const hour = new Date().getHours();
+        const minute = new Date().getMinutes();
+        const timeVal = hour + (minute / 60); // e.g. 14.5 = 2:30pm
+
+        let greeting;
+        if (timeVal >= 0 && timeVal < 5) greeting = 'Waktu Tahajud 🤲';
+        else if (timeVal >= 5 && timeVal < 6) greeting = 'Bangun Bersiap ke Sekolah 🌄';
+        else if (timeVal >= 6 && timeVal < 12) greeting = 'Selamat Pagi ☀️';
+        else if (timeVal >= 12 && timeVal < 14) greeting = 'Selamat Tengah Hari 🌤️';
+        else if (timeVal >= 14 && timeVal < 19) greeting = 'Selamat Petang 🌅';
+        else greeting = 'Selamat Malam 🌙';
+
+        const texts = [greeting, 'Warga SKMKJ'];
+        const morphTime = 0.8;
+        const cooldownTime = 0.8;
+        const totalDuration = 3000; // 3 seconds total then hide
+
+        let textIndex = 0;
+        let time = new Date();
+        let morph = 0;
+        let cooldown = cooldownTime;
+
+        text1.textContent = texts[0];
+        text2.textContent = texts[1];
+
+        function setMorph(fraction) {
+          text2.style.filter = 'blur(' + Math.min(8 / fraction - 8, 100) + 'px)';
+          text2.style.opacity = (Math.pow(fraction, 0.4) * 100) + '%';
+          var f2 = 1 - fraction;
+          text1.style.filter = 'blur(' + Math.min(8 / f2 - 8, 100) + 'px)';
+          text1.style.opacity = (Math.pow(f2, 0.4) * 100) + '%';
+        }
+
+        function doCooldown() {
+          morph = 0;
+          text2.style.filter = '';
+          text2.style.opacity = '100%';
+          text1.style.filter = '';
+          text1.style.opacity = '0%';
+        }
+
+        function doMorph() {
+          morph -= cooldown;
+          cooldown = 0;
+          var fraction = morph / morphTime;
+          if (fraction > 1) {
+            cooldown = cooldownTime;
+            fraction = 1;
+          }
+          setMorph(fraction);
+        }
+
+        function animate() {
+          requestAnimationFrame(animate);
+          var newTime = new Date();
+          var shouldIncrementIndex = cooldown > 0;
+          var dt = (newTime.getTime() - time.getTime()) / 1000;
+          time = newTime;
+          cooldown -= dt;
+
+          if (cooldown <= 0) {
+            if (shouldIncrementIndex) {
+              textIndex = (textIndex + 1) % texts.length;
+              text1.textContent = texts[textIndex % texts.length];
+              text2.textContent = texts[(textIndex + 1) % texts.length];
+            }
+            doMorph();
+          } else {
+            doCooldown();
+          }
+        }
+
+        animate();
+
+        // Hide splash after totalDuration
+        setTimeout(function() {
+          splash.classList.add('hide');
+        }, totalDuration);
+      })();
     </script>
   </body>
 </html>

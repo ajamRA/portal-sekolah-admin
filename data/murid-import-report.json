@@ -15,44 +15,22 @@
     ]
   },
   "summary": {
-    "total_murid_master": 1418,
+    "total_murid_master": 1417,
     "total_activity_source_rows": 1275,
-    "total_public_records": 1418,
-    "aktiviti_matched_by_name": 1185,
-    "aktiviti_matched_by_short_name": 2,
-    "class_differences_master_used": 11,
+    "total_public_records": 1417,
+    "aktiviti_matched_by_name": 1183,
+    "aktiviti_matched_by_short_name": 1,
+    "class_differences_master_used": 10,
     "year_conflicts": 0,
-    "missing_house": 55,
+    "missing_house": 54,
     "ambiguous_name": 0,
-    "not_provided": 165,
-    "unmatched_source_rows": 22,
-    "with_rumah_sukan": 1197,
-    "with_koko": 613
+    "not_provided": 169,
+    "unmatched_source_rows": 27,
+    "with_rumah_sukan": 1193,
+    "with_koko": 612
   },
   "issues": [],
   "class_differences_master_used": [
-    {
-      "nama": "MUHAMMAD HARRAZ ARYAN BIN MOHD FAZRI",
-      "tahun": "Tahun 1",
-      "kelas_master": "AL-FARABI",
-      "kelas_fail_sumber": "AL-JAZARI",
-      "rumah_sukan": "HIJAU",
-      "unit_beruniform": "",
-      "sukan_permainan": "",
-      "kelab_persatuan": "",
-      "status": "matched_by_name_master_class_used"
-    },
-    {
-      "nama": "MUHAMMAD HARRAZ ARYAN BIN HAZIQ ASYRAF",
-      "tahun": "Tahun 1",
-      "kelas_master": "AL-JAZARI",
-      "kelas_fail_sumber": "AL-FARABI",
-      "rumah_sukan": "KUNING",
-      "unit_beruniform": "",
-      "sukan_permainan": "",
-      "kelab_persatuan": "",
-      "status": "matched_by_name_master_class_used"
-    },
     {
       "nama": "KHADIJAH HUMAIRA BINTI MOHD FAIZUL",
       "tahun": "Tahun 2",
@@ -151,6 +129,17 @@
       "sukan_permainan": "SILAT OLAHRAGA",
       "kelab_persatuan": "SPBT",
       "status": "matched_by_name_master_class_used"
+    },
+    {
+      "nama": "MUHAMMAD ADAM DARWISHAH BIN ABDULLAH",
+      "tahun": "Tahun 6",
+      "kelas_master": "IBN SINA",
+      "kelas_fail_sumber": "IBN BATUTAH",
+      "rumah_sukan": "KUNING",
+      "unit_beruniform": "BSMM",
+      "sukan_permainan": "BOLA SEPAK",
+      "kelab_persatuan": "B. KAUNSELING",
+      "status": "matched_by_name_master_class_used"
     }
   ],
   "unassigned_house": [
@@ -165,15 +154,6 @@
     },
     {
       "nama": "HARITH BIN ADAM",
-      "tahun": "Tahun 1",
-      "kelas_master": "AL-FARABI",
-      "rumah_sukan": "",
-      "status": "belum_assign_rumah",
-      "tahun_fail_sumber": "Tahun 1",
-      "kelas_fail_sumber": "AL-FARABI"
-    },
-    {
-      "nama": "SAFIYYAH HANNA BINTI HELMI AMIRUL",
       "tahun": "Tahun 1",
       "kelas_master": "AL-FARABI",
       "rumah_sukan": "",
@@ -652,6 +632,34 @@
   ],
   "unmatched_source_rows": [
     {
+      "nama_key": "SAFIYYAH HANNA BINTI HELMI AMIRUL",
+      "nama": "SAFIYYAH HANNA BINTI HELMI AMIRUL",
+      "tahun_source": "Tahun 1",
+      "kelas_source": "AL-FARABI",
+      "rumah_sukan": "",
+      "unit_beruniform": "",
+      "sukan_permainan": "",
+      "kelab_persatuan": "",
+      "source_sheet": "1 AL FARABI",
+      "source_row": "43",
+      "source_file": "C:\\Users\\user\\Documents\\KJO\\Data Murid\\rumah sukan koko\\SENARAI NAMA MURID DAN RUMAH SUKAN TAHUN 1 2026 (1).xlsx",
+      "source_id": "C:\\Users\\user\\Documents\\KJO\\Data Murid\\rumah sukan koko\\SENARAI NAMA MURID DAN RUMAH SUKAN TAHUN 1 2026 (1).xlsx|1 AL FARABI|43|SAFIYYAH HANNA BINTI HELMI AMIRUL"
+    },
+    {
+      "nama_key": "MUHAMMAD AQIL NAQIUDDIN",
+      "nama": "MUHAMMAD AQIL NAQIUDDIN",
+      "tahun_source": "Tahun 1",
+      "kelas_source": "AL-JAZARI",
+      "rumah_sukan": "MERAH",
+      "unit_beruniform": "",
+      "sukan_permainan": "",
+      "kelab_persatuan": "",
+      "source_sheet": "1 AL JAZARI",
+      "source_row": "16",
+      "source_file": "C:\\Users\\user\\Documents\\KJO\\Data Murid\\rumah sukan koko\\SENARAI NAMA MURID DAN RUMAH SUKAN TAHUN 1 2026 (1).xlsx",
+      "source_id": "C:\\Users\\user\\Documents\\KJO\\Data Murid\\rumah sukan koko\\SENARAI NAMA MURID DAN RUMAH SUKAN TAHUN 1 2026 (1).xlsx|1 AL JAZARI|16|MUHAMMAD AQIL NAQIUDDIN"
+    },
+    {
       "nama_key": "NUR AMINAH BINTI AHMAD FIRZDAUS",
       "nama": "NUR AMINAH BINTI AHMAD FIRZDAUS",
       "tahun_source": "Tahun 1",
@@ -778,6 +786,20 @@
       "source_id": "C:\\Users\\user\\Documents\\KJO\\Data Murid\\rumah sukan koko\\SENARAI NAMA MURID DAN RUMAH SUKAN TAHUN 2 2026.xlsx|2 IBNU SINA|27|NUR DIANA AFIA BINTI BAHARUDIN"
     },
     {
+      "nama_key": "PUTRI ERIN ELISYA BINTI HASMIZI",
+      "nama": "PUTRI ERIN ELISYA BINTI HASMIZI",
+      "tahun_source": "Tahun 2",
+      "kelas_source": "IBN SINA",
+      "rumah_sukan": "BIRU",
+      "unit_beruniform": "",
+      "sukan_permainan": "",
+      "kelab_persatuan": "",
+      "source_sheet": "2 IBNU SINA",
+      "source_row": "36",
+      "source_file": "C:\\Users\\user\\Documents\\KJO\\Data Murid\\rumah sukan koko\\SENARAI NAMA MURID DAN RUMAH SUKAN TAHUN 2 2026.xlsx",
+      "source_id": "C:\\Users\\user\\Documents\\KJO\\Data Murid\\rumah sukan koko\\SENARAI NAMA MURID DAN RUMAH SUKAN TAHUN 2 2026.xlsx|2 IBNU SINA|36|PUTRI ERIN ELISYA BINTI HASMIZI"
+    },
+    {
       "nama_key": "MUHAMMAD ADAM MIKHAIL BIN ROSLI",
       "nama": "MUHAMMAD ADAM MIKHAIL BIN ROSLI",
       "tahun_source": "Tahun 3",
@@ -834,6 +856,20 @@
       "source_id": "C:\\Users\\user\\Documents\\KJO\\Data Murid\\rumah sukan koko\\SENARAI NAMA MURID DAN RUMAH SUKAN TAHUN 3 2026 (1).xlsx|3 IBNU KHALDUN|23|MUHAMMAD RIDUAN RISKI BIN NURUL IZWAN"
     },
     {
+      "nama_key": "NUR ISANDRA BINTI AMIRUL FEROZ",
+      "nama": "NUR ISANDRA BINTI AMIRUL FEROZ",
+      "tahun_source": "Tahun 3",
+      "kelas_source": "IBN KHALDUN",
+      "rumah_sukan": "BIRU",
+      "unit_beruniform": "",
+      "sukan_permainan": "",
+      "kelab_persatuan": "",
+      "source_sheet": "3 IBNU KHALDUN",
+      "source_row": "33",
+      "source_file": "C:\\Users\\user\\Documents\\KJO\\Data Murid\\rumah sukan koko\\SENARAI NAMA MURID DAN RUMAH SUKAN TAHUN 3 2026 (1).xlsx",
+      "source_id": "C:\\Users\\user\\Documents\\KJO\\Data Murid\\rumah sukan koko\\SENARAI NAMA MURID DAN RUMAH SUKAN TAHUN 3 2026 (1).xlsx|3 IBNU KHALDUN|33|NUR ISANDRA BINTI AMIRUL FEROZ"
+    },
+    {
       "nama_key": "MUHAMMAD ALIIM BIN AHMAD ZAKI",
       "nama": "MUHAMMAD ALIIM BIN AHMAD ZAKI",
       "tahun_source": "Tahun 3",
@@ -874,6 +910,20 @@
       "source_row": "25",
       "source_file": "C:\\Users\\user\\Documents\\KJO\\Data Murid\\rumah sukan koko\\Borang Pendaftaran KoKo Tahun 4 SKMKJ (2026).xlsx",
       "source_id": "C:\\Users\\user\\Documents\\KJO\\Data Murid\\rumah sukan koko\\Borang Pendaftaran KoKo Tahun 4 SKMKJ (2026).xlsx|IBN KHALDUN|25|MUHAMMAD SUFI MIKHAIL BIN MOHAMAD HAFIQ"
+    },
+    {
+      "nama_key": "MUHAMMAD AFIQ NAQIUDDIN BIN MUSAZENI",
+      "nama": "MUHAMMAD AFIQ NAQIUDDIN BIN MUSAZENI",
+      "tahun_source": "Tahun 4",
+      "kelas_source": "IBN BATUTAH",
+      "rumah_sukan": "KUNING",
+      "unit_beruniform": "PENGAKAP",
+      "sukan_permainan": "HOKI",
+      "kelab_persatuan": "B. INGGERIS",
+      "source_sheet": "IBN BATUTAH",
+      "source_row": "16",
+      "source_file": "C:\\Users\\user\\Documents\\KJO\\Data Murid\\rumah sukan koko\\Borang Pendaftaran KoKo Tahun 4 SKMKJ (2026).xlsx",
+      "source_id": "C:\\Users\\user\\Documents\\KJO\\Data Murid\\rumah sukan koko\\Borang Pendaftaran KoKo Tahun 4 SKMKJ (2026).xlsx|IBN BATUTAH|16|MUHAMMAD AFIQ NAQIUDDIN BIN MUSAZENI"
     },
     {
       "nama_key": "MOHAMAD FAKHRI HILMAN BIN MOHD FADHLI",

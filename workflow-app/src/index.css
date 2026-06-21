@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@layer base {
+  @import "@xyflow/react/dist/style.css";
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-murid: var(--murid);
+  --color-pengurusan: var(--pengurusan);
+  --color-akademik: var(--akademik);
+  --color-koko: var(--koko);
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: #fffdf9;
+  --foreground: #1a1f2e;
+  --card: #ffffff;
+  --card-foreground: #1a1f2e;
+  --primary: #ea580c;
+  --primary-foreground: #ffffff;
+  --secondary: #fff0e3;
+  --secondary-foreground: #9a3412;
+  --muted: #f5f0eb;
+  --muted-foreground: #64748b;
+  --accent: #ffedd5;
+  --accent-foreground: #c2410c;
+  --border: #e8dfd4;
+  --ring: #ea580c;
+  --murid: #2563eb;
+  --pengurusan: #e11d48;
+  --akademik: #7c3aed;
+  --koko: #ea580c;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: "Segoe UI", system-ui, sans-serif;
+  }
+}
